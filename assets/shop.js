@@ -6,7 +6,7 @@ window.SHOP=(function(){
     earlyLimit:1000,
     shipping:'2027년 1월 5일부터 순차 배송',
     returnDays:30,
-    dot:{list:199000,early:149000},       /* Core + Dock + COMMA App */
+    dot:{list:199000,early:149000},       /* DOT + Dock + COMMA App */
     mount:{list:29000,early:19000},       /* Mount 1종 */
     mountSet:{list:69000,early:39000},    /* Mount 3종 세트 */
     colors:[

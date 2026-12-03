@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="쉬어야 할 때를 먼저 알아차리고, 지금 할 수 있는 작은 회복을 건네는 디바이스 DOT과 COMMA App. 일상 속 나만의 회복을 찾아가는 맞춤형 일상 회복 서비스, COMMA.">
-<meta name="theme-color" content="#72DCFF">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="COMMA — A small break for your everyday flow.">
-<meta property="og:description" content="쉬어야 할 때를 먼저 알아차리고, 지금 할 수 있는 작은 회복을 건네는 디바이스 DOT과 COMMA App. 일상 속 나만의 회복을 찾아가는 맞춤형 일상 회복 서비스, COMMA.">
+<meta property="og:description" content="쉬어야 할 때를 먼저 알아차리고, 지금 할 수 있는 작은 회복을 건네는 디바이스 DOT과 COMMA App.">
 <meta property="og:image" content="https://comma-official.github.io/assets/og.jpg">
 <meta property="og:url" content="https://comma-official.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,28 +16,31 @@
 <title>COMMA</title>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(assets/fonts/InstrumentSans-Variable.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(assets/fonts/InstrumentSerif-Italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:"Wanted Sans";src:url(assets/fonts/WantedSans-Variable-kr.woff2) format("woff2");font-weight:400 1000;font-display:swap}
 
-/* 흐름: 내 하루에 공감(About) → 나에게 맞는 쉼 확인 → 브랜드가 지향하는 것(Vision) → 쓰는 법(How) → 제품(DOT·App) → 구매(Buy).
-   화면: 브랜드 단색 면을 폭 전체로 가끔 쓰고, 큰 한글 제목과 여백으로 끌고 간다. 사진은 모서리 없이, 둥근 것은 기기와 버튼뿐. */
+/* v6 리뉴얼(11-24). 원칙
+   - 온라인 전시 소스(제품 렌더·화면 영상·시나리오·실사 영상)가 주인공. AI로 만든 사진은 쓰지 않는다.
+   - 한 화면에 한 문장. 큰 한글 제목과 여백, 효과 없이 크기 대비로 끌고 간다.
+   - 작은 영어 라벨·숫자 타일·형광펜·그라데이션 상자·유리 카드 없음. 둥근 모서리는 화면 속 미디어와 버튼뿐.
+   - 움직임은 스크롤에 맞춘 두 곳(공감 문장·브랜드 문장)과 미디어가 처음 보일 때뿐. */
 :root{
-  --paper:#FFFFFF;--ink:#282828;--ink-2:#596068;--line:#E3E9ED;--mist:#F2F6F8;
+  --ink:#1F2124;--ink-2:#5D646C;--ink-3:#A4AAB0;--line:#E4E7EA;--paper:#FFFFFF;--stone:#F3F4F3;--night:#0D0E0F;
   --sky:#72DCFF;--sky-edge:#23DAFF;--mint:#7BFFC8;--yellow:#EAFE45;
-  --grad:linear-gradient(100deg,#AFEBFF 0%,#A8FFDB 52%,#F7FFB1 100%);
-  --display:"Instrument Sans","Wanted Sans","Apple SD Gothic Neo",system-ui,sans-serif;
-  --serif:"Instrument Serif","Times New Roman",serif;
-  --body:"Wanted Sans","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
-  --x:max(24px,calc((100vw - 1320px)/2));
-  --nav:68px;
-  --gap:clamp(96px,11vw,176px);
+  --en:"Instrument Sans","Wanted Sans","Apple SD Gothic Neo",system-ui,sans-serif;
+  --ko:"Wanted Sans","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --pad:clamp(20px,4.4vw,72px);
+  --max:1440px;
+  --x:max(var(--pad),calc((100vw - var(--max))/2));
+  --nav:64px;
+  --gap:clamp(112px,13vw,200px);
+  --r:clamp(14px,1.4vw,22px);
   --ease:cubic-bezier(.65,0,.35,1);
-  --spring:cubic-bezier(.34,1.45,.5,1);
+  --out:cubic-bezier(.16,1,.3,1);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ko);font-size:18px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 img,video{display:block;max-width:100%}
@@ -45,323 +48,359 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a{color:inherit}
 :focus-visible{outline:3px solid #1C9FD0;outline-offset:3px}
 section{scroll-margin-top:var(--nav)}
+[hidden]{display:none!important}
 .x{padding-inline:var(--x)}
-h2{font-size:clamp(31px,4.3vw,64px);line-height:1.22;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
-h3{font-size:clamp(25px,2.6vw,38px);line-height:1.32;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
-.lead{font-size:clamp(17px,1.45vw,21px);line-height:1.75;color:var(--ink-2);max-width:37em;margin-top:clamp(18px,2vw,28px);text-wrap:pretty}
+.en{font-family:var(--en)}
 
-.pill{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;flex:none;transition:transform .25s,background .25s,color .25s}
-.pill:hover{transform:translateY(-2px)}
-.pill.ink{background:var(--ink);color:#fff}
-.pill.line{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.pill.lg{height:56px;padding:0 30px;font-size:17px}
+h1,h2{font-weight:700;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(34px,4.7vw,72px);line-height:1.16}
+h3{font-size:clamp(23px,2.1vw,32px);line-height:1.34;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.lead{font-size:clamp(17px,1.3vw,20px);line-height:1.72;color:var(--ink-2);max-width:34em;text-wrap:pretty}
+.sec{padding-top:var(--gap)}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,5vw,96px);align-items:end}
+.head .lead{justify-self:end}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;flex:none;transition:background .25s,color .25s,box-shadow .25s}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ink:hover{background:#000}
+.btn.line{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.sm{height:40px;padding:0 18px;font-size:14.5px}
+.tl{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700;text-decoration:none;color:var(--ink)}
+.tl i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .25s,color .25s}
+.tl:hover i{background:var(--ink);color:#fff}
+.tl svg{width:12px;height:12px}
 
 /* 머리글 */
 .nav{position:fixed;inset:0 0 auto;z-index:60;height:var(--nav);display:flex;align-items:center;gap:24px;padding-inline:var(--x);transition:background .3s,box-shadow .3s}
-.nav.solid{background:rgba(255,255,255,.94);box-shadow:0 1px 0 var(--line)}
+.nav.solid{background:#fff;box-shadow:0 1px 0 var(--line)}
+.nav.dark:not(.solid) .logo img{filter:brightness(0) invert(1)}
+.nav.dark:not(.solid) .links a,.nav.dark:not(.solid) .burger{color:#fff}
+.nav.dark:not(.solid)>.btn{background:#fff;color:var(--ink)}
+.nav.dark:not(.solid) .links .ext::before{background:rgba(255,255,255,.4)}
 .logo{display:block;flex:none}
-.logo img{height:24px;width:auto;filter:brightness(0) opacity(.86);transition:filter .3s}
-.nav.solid .logo img{filter:none}
+.logo img{height:22px;width:auto;transition:filter .3s}
 .links{display:flex;gap:30px;margin:0 auto}
-.links a{font-family:var(--display);font-size:15px;font-weight:500;text-decoration:none;padding:6px 0;white-space:nowrap;color:rgba(40,40,40,.74);transition:color .25s,box-shadow .25s}
-.links a:hover{color:var(--ink)}
-.links a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
-.links .ext{position:relative;margin-left:6px;padding-left:30px}
-.links .ext::before{content:"";position:absolute;left:0;top:50%;width:1px;height:18px;margin-top:-9px;background:rgba(40,40,40,.28)}
-.burger{display:none;margin-left:auto;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.7)}
-.nav.solid .burger{background:var(--mist)}
-.burger i{display:block;width:16px;height:1.5px;background:var(--ink);margin:4px auto}
-.bar{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--sky-edge);transform-origin:0 50%;transform:scaleX(0)}
+.links a{font-family:var(--en);font-size:15px;font-weight:500;text-decoration:none;padding:6px 0;white-space:nowrap;color:var(--ink-2);transition:color .25s}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a.on{box-shadow:inset 0 -1.5px 0 currentColor}
+.links .ext{margin-left:4px;padding-left:26px;position:relative}
+.links .ext::before{content:"";position:absolute;left:0;top:50%;width:1px;height:16px;margin-top:-8px;background:var(--line)}
+.nav>.btn{transition:opacity .3s var(--ease),background .25s}
+.nav:not(.past)>.btn{opacity:0;pointer-events:none}
+.burger{display:none;margin-left:auto;width:42px;height:42px}
+.burger i{display:block;width:18px;height:1.5px;background:currentColor;margin:5px auto}
 .sheet{position:fixed;inset:0;z-index:65;background:var(--paper);padding:84px 24px 24px;display:flex;flex-direction:column;overflow-y:auto}
-.sheet[hidden]{display:none}
-.sheet a:not(.pill){font-family:var(--display);font-weight:600;font-size:38px;line-height:1.15;letter-spacing:-.04em;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
-.sheet a span{font-family:var(--body);font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink-2);margin-left:10px}
-.sheet .pill{margin-top:28px;align-self:flex-start}
-.sheet .close{position:absolute;top:13px;right:16px;width:42px;height:42px;border-radius:50%;background:var(--mist);font-size:20px;text-align:center}
+.sheet a:not(.btn){font-family:var(--en);font-weight:600;font-size:36px;line-height:1.15;letter-spacing:-.04em;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+.sheet a span{font-family:var(--ko);font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink-2);margin-left:10px}
+.sheet .btn{margin-top:28px;align-self:flex-start}
+.sheet .close{position:absolute;top:11px;right:14px;width:42px;height:42px;font-size:26px;text-align:center;line-height:42px}
 
-/* 히어로 */
-.hero{position:relative;min-height:max(100svh,640px);background:var(--sky);overflow:hidden;padding-top:calc(var(--nav) + clamp(16px,3vh,40px))}
-.slogan{font-family:var(--display);font-weight:600;font-size:clamp(50px,7.7vw,148px);line-height:1;letter-spacing:-.05em}
-.slogan i{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.03em;padding-right:.03em}
-.hero-foot{position:absolute;left:var(--x);bottom:clamp(32px,6vh,64px);width:310px}
-.hero-sub{text-wrap:balance;font-size:clamp(18px,1.35vw,20px);line-height:1.55;font-weight:700;letter-spacing:-.02em}
-.hero-eb{margin-top:18px;font-size:16px;font-weight:600}
-.hero-eb b{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-right:6px}
-.hero-eb s{opacity:.6;font-family:var(--display)}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.lineup{--lh:min(58svh,calc((100vw - var(--x)*2 - 350px)/1.77));position:absolute;right:calc(var(--x) - 8px);bottom:0;height:var(--lh);display:flex;align-items:flex-end}
-.lineup a{display:block;flex:none;margin-left:calc(var(--lh)*-.03);animation:rise .9s var(--spring) both;transition:transform .45s var(--spring)}
-.lineup a:hover{transform:translateY(-14px)}
-.lineup a:nth-child(2){animation-delay:.08s}.lineup a:nth-child(3){animation-delay:.16s}.lineup a:nth-child(4){animation-delay:.24s}
-.lineup img{width:100%;height:100%;object-fit:contain}
-@keyframes rise{from{transform:translateY(42%);opacity:0}to{transform:none;opacity:1}}
+/* 첫 화면: 전시 첫 장(손으로 DOT을 Dock에서 들어 올리는 장면) */
+.hero{padding-top:calc(var(--nav) + clamp(36px,7vh,96px))}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px clamp(32px,5vw,96px);align-items:end}
+.hero h1{font-size:clamp(50px,8.4vw,140px);line-height:1.02;letter-spacing:-.055em}
+.hero-side p{font-size:clamp(17px,1.3vw,19px);line-height:1.62;color:var(--ink-2);font-weight:500}
+.hero-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.hero-ph{margin-top:clamp(28px,5vh,64px);height:min(80svh,56.25vw);overflow:hidden;background:#fff}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;animation:settle 1.8s var(--out) both}
+.hero h1,.hero-side{animation:up 1s var(--out) both}
+.hero-side{animation-delay:.12s}
+@keyframes settle{from{transform:scale(1.045)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
-/* 하루 */
-.day{position:relative}
-.stk{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--paper)}
-.stk .tx{align-self:center;padding:var(--nav) clamp(24px,4vw,72px) 0 var(--x);display:grid;gap:28px}
-.prog{display:flex;gap:6px}
-.prog i{flex:1;height:3px;background:var(--line);transition:background .4s var(--ease)}
-.prog i.f{background:var(--ink)}
-.dcap{font-size:clamp(26px,3vw,44px);line-height:1.36;font-weight:700;letter-spacing:-.035em;min-height:5.6em;text-wrap:balance;transition:opacity .35s var(--ease)}
-.dcap.out{opacity:0}
-.stk .ph{position:relative;overflow:hidden;background:var(--ink)}
-.stk .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 1.8s var(--ease)}
-.stk .ph img.on{opacity:1;transform:none}
+/* 공감: 전시 첫 영상 위로 두 문장이 차례로 */
+.emp{position:relative;height:250vh;background:var(--night);color:#fff}
+.emp-in{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.emp-in video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.emp-in::after{content:"";position:absolute;inset:0;background:rgba(8,9,10,.34)}
+.emp-tx{position:relative;z-index:1;text-align:center;padding-inline:var(--pad);max-width:1100px}
+.emp-tx .ln{display:block;font-size:clamp(30px,4.6vw,70px);line-height:1.22;font-weight:700;letter-spacing:-.045em;opacity:0;transform:translateY(22px);transition:opacity 1s var(--out),transform 1.1s var(--out)}
+.emp-tx .ln.sm{font-size:clamp(17px,1.4vw,21px);line-height:1.7;font-weight:500;letter-spacing:-.01em;color:rgba(255,255,255,.82);max-width:30em;margin:clamp(26px,3vw,40px) auto 0;text-wrap:balance}
+.emp-tx .ln.on{opacity:1;transform:none}
 
-/* 정의 + DOT·App */
-.intro{padding-top:var(--gap)}
-.intro h2{max-width:17em}
-.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin-top:clamp(48px,6vw,88px)}
-.duo figure{display:flex;flex-direction:column}
-.duo .im{height:clamp(340px,44vw,680px);overflow:hidden;background:var(--mist)}
-.duo .im img{width:100%;height:100%;object-fit:cover}
-.duo .app .im{display:flex;justify-content:center;padding-top:clamp(28px,4vw,64px)}
-.duo .app img{width:auto;height:auto;max-width:min(66%,360px);object-fit:contain;object-position:50% 0;align-self:flex-start;border-radius:28px 28px 0 0;box-shadow:0 0 0 1px var(--line)}
-.duo figcaption{padding:24px var(--x) 0 var(--x);display:grid;gap:4px}
-.duo .app figcaption{padding-left:clamp(24px,3vw,48px)}
-.duo b{font-family:var(--display);font-weight:600;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.035em}
-.duo span{color:var(--ink-2);font-size:17px;line-height:1.6;max-width:30em}
+/* 브랜드 문장: 읽는 만큼 글자가 진해진다 */
+.stmt{padding-block:var(--gap) 0}
+.stmt-p{font-size:clamp(30px,4.1vw,62px);line-height:1.3;font-weight:700;letter-spacing:-.045em;max-width:19em;text-wrap:balance}
+.stmt-p .w{color:#CDD2D6;transition:color .35s var(--ease)}
+.stmt-p .w.on{color:var(--ink)}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(56px,7vw,112px)}
+.vals li{border-top:1px solid var(--ink);padding-top:18px}
+.vals b{display:block;font-family:var(--en);font-weight:600;font-size:clamp(26px,2.5vw,38px);letter-spacing:-.04em;line-height:1.1}
+.vals span{display:block;margin-top:10px;font-size:17px;line-height:1.6;color:var(--ink-2);max-width:20em}
 
-/* 나의 하루 */
-.who{padding-top:var(--gap)}
-.seg{position:relative;display:inline-flex;max-width:100%;background:var(--mist);border-radius:31px;padding:5px;overflow-x:auto;scrollbar-width:none}
-.seg::-webkit-scrollbar{display:none}
-.seg button{position:relative;z-index:1;height:50px;padding:0 22px;border-radius:25px;font-weight:700;font-size:16.5px;color:var(--ink-2);white-space:nowrap;flex:none;transition:color .35s var(--ease)}
-.seg button.cur{color:#fff}
-.seg .th{position:absolute;top:5px;left:0;height:50px;width:0;border-radius:25px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease)}
-.who .seg{margin-top:clamp(28px,3vw,44px)}
-.who-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3.6fr);gap:clamp(24px,3vw,48px);margin-top:clamp(36px,4vw,60px);align-items:stretch}
-.pain{font-size:clamp(25px,2.5vw,36px);line-height:1.36;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
-.after{color:var(--ink-2);margin-top:20px;font-size:17.5px;line-height:1.75;text-wrap:pretty}
-.inp{display:grid;gap:0;border-top:1.5px solid var(--ink);align-content:start}
-.inp li{display:grid;grid-template-columns:20px 1fr;gap:14px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line);opacity:.34;transition:opacity .4s var(--ease)}
-.inp li i{width:14px;height:14px;margin-top:7px;border-radius:50%;background:var(--line);transition:background .4s var(--ease),transform .4s var(--spring)}
-.inp li b{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.45}
-.inp li span{font-size:14.5px;color:var(--ink-2);font-weight:600;line-height:1.45}
-.inp li.on{opacity:1}
-.inp li.on i{background:var(--sky-edge);transform:scale(1.15)}
-.rec{position:relative;background:var(--ink);color:#fff;border-radius:32px;padding:28px 28px 30px;display:flex;flex-direction:column;gap:12px;min-height:400px;overflow:hidden}
-.rec small{font-size:15px;color:var(--sky);font-weight:800}
-.rec b{font-size:clamp(25px,2.1vw,31px);line-height:1.3;letter-spacing:-.04em}
-.rec p{font-size:15.5px;line-height:1.6;opacity:.8}
-.rec .scr{margin:auto auto 0;width:min(100%,204px);aspect-ratio:1;border-radius:50%;background:#000;box-shadow:0 0 0 9px #4A4E52;overflow:hidden;flex:none}
-.rec .scr img{width:100%;height:100%;object-fit:cover}
-.fade{transition:opacity .28s var(--ease)}
-.fade.out{opacity:0}
-.who-cta{margin-top:clamp(32px,4vw,52px)}
+/* 네 가지 회복 자원: 자원에 부여된 색은 없다. DOT 화면만 바뀐다 */
+.res-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(36px,6vw,112px);align-items:center}
+.res-l{margin-top:clamp(30px,3.4vw,48px);border-top:1px solid var(--line)}
+.res-l button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 18px;align-items:center;width:100%;padding:20px 0;border-bottom:1px solid var(--line);color:var(--ink-3);transition:color .35s var(--ease)}
+.res-l button img{width:44px;height:44px;opacity:.32;transition:opacity .35s var(--ease)}
+.res-l b{font-size:clamp(22px,2vw,30px);font-weight:700;letter-spacing:-.035em;line-height:1.25}
+.res-l span{grid-column:2;font-size:16px;line-height:1.55;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.res-l span>em{font-style:normal;overflow:hidden}
+.res-l button:hover{color:var(--ink-2)}
+.res-l button.cur{color:var(--ink)}
+.res-l button.cur img{opacity:1}
+.res-l button.cur span{grid-template-rows:1fr;color:var(--ink-2)}
+.res-ex{margin-top:22px;font-size:17px;color:var(--ink-2);min-height:1.7em}
+.res-ex b{color:var(--ink)}
 
-/* Vision */
-.vision{margin-top:var(--gap);background:var(--mint);padding-block:clamp(88px,10vw,152px)}
-.vision h2{max-width:16em}
-.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(52px,6vw,96px)}
-.vals li{border-top:2px solid var(--ink);padding-top:18px}
-.vals b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(38px,4.4vw,70px);letter-spacing:-.02em;line-height:1.05}
-.vals span{display:block;margin-top:12px;font-size:17.5px;line-height:1.6;max-width:22em}
+/* DOT 목업: 사이트 렌더 기준 비율(화면=본체 높이 86%, 위 3.6%·아래 10.9%, 세로 타원 0.93) */
+.dotp{display:grid;place-items:center;aspect-ratio:1;background:#E4F8F3;border-radius:var(--r)}
+.dotm{--c:#2BE7DB;position:relative;isolation:isolate;display:block;width:64%;aspect-ratio:.934;padding:0}
+.dotm .bd{position:absolute;inset:0;border-radius:50%;background:var(--c);box-shadow:inset 0 12px 20px rgba(255,255,255,.4),inset 0 -16px 26px rgba(0,70,64,.17),inset 0 0 0 1px rgba(0,0,0,.05)}
+.dotm .scr{position:absolute;left:7.4%;top:3.6%;width:85.2%;height:85.5%;border-radius:50%;overflow:hidden;background:#0B0B0C;box-shadow:0 0 0 1.5px rgba(0,0,0,.3)}
+.dotm .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.dotm .scr img.on{opacity:1;transform:none}
+.dotm::after{content:"";position:absolute;z-index:-1;left:16%;right:16%;bottom:-8%;height:7%;border-radius:50%;background:rgba(18,64,60,.2);filter:blur(12px)}
 
-/* 네 가지 회복 자원: 자원에 부여된 색은 없다. Core 화면의 심볼만 바뀐다 */
-.res{background:var(--paper);padding-top:var(--gap)}
-.res-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center}
-.res-btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(28px,3vw,44px)}
-.res-btn button{display:flex;align-items:center;gap:10px;height:60px;padding:0 24px 0 12px;border-radius:30px;background:var(--mist);font-weight:700;font-size:18px;letter-spacing:-.02em;transition:background .3s,color .3s}
-.res-btn button img{width:36px;height:36px;transition:filter .3s}
-.res-btn button.cur{background:var(--ink);color:#fff}
-.res-btn button.cur img{filter:invert(1)}
-.res-out{margin-top:clamp(28px,3vw,44px);min-height:196px}
-.res-out p{font-size:clamp(20px,1.9vw,27px);line-height:1.45;font-weight:600;letter-spacing:-.025em;max-width:24em;text-wrap:balance}
-.res-out p.ex{font-size:17.5px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);margin-top:12px}
-.res-out p.ex b{color:var(--ink);font-weight:700}
-.res-out .pill{margin-top:22px}
-.res-core{justify-self:center;width:min(100%,430px)}
+/* 미디어 공통: 화면 안 미디어는 같은 모서리, 처음 보일 때 살짝 자리를 잡는다 */
+.m{position:relative;overflow:hidden;border-radius:var(--r);background:var(--stone)}
+.m video,.m img{width:100%;height:100%;object-fit:cover}
+.m.w{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.m.w video{mix-blend-mode:multiply}
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--out),transform 1.2s var(--out)}
+.rv.in{opacity:1;transform:none}
 
-/* How */
-.how{padding-top:var(--gap)}
-.how-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center;margin-top:clamp(44px,5vw,76px)}
-.jg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);max-width:500px}
-.jd{aspect-ratio:1;border-radius:50%;background:var(--mist);display:grid;place-items:center;text-align:center;transition:background .45s var(--ease),transform .45s var(--spring)}
-.jd:nth-child(2){border-radius:50% 50% 12% 50%}
-.jd.cur{background:var(--sky);transform:scale(1.04)}
-.jd b{display:block;font-family:var(--display);font-weight:500;font-size:15px;color:var(--ink-2)}
-.jd.cur b{color:var(--ink)}
-.jd span{font-weight:800;font-size:clamp(16px,1.5vw,21px);line-height:1.3;letter-spacing:-.03em}
-.jph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--mist)}
-.jph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
-.jph img.ct{object-fit:contain;object-position:50% 12%;padding-top:20px}
-.jph img.on{opacity:1;transform:none}
-.jt{margin-top:22px;min-height:96px}
-.jt p{color:var(--ink-2);margin-top:6px;font-size:18px}
+/* DOT과 앱 */
+.sys .m{aspect-ratio:16/9;margin-top:clamp(44px,5vw,80px)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);margin-top:clamp(56px,6vw,96px)}
+.duo h3{font-family:var(--en);font-weight:600;font-size:clamp(30px,2.8vw,44px);letter-spacing:-.04em;line-height:1.1}
+.duo .role{margin-top:10px;font-size:clamp(17px,1.3vw,19px);font-weight:600;line-height:1.55;max-width:24em}
+.dos{margin-top:24px;border-top:1px solid var(--ink)}
+.dos li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.6;color:var(--ink-2)}
+.dos b{color:var(--ink);font-weight:700}
+
+/* 네 걸음: 전시 영상 그대로 */
+.how .m{aspect-ratio:1920/1076;margin-top:clamp(44px,5vw,80px)}
 
 /* DOT */
-.dot{margin-top:var(--gap)}
-.pfilm{position:relative;background:#fff;aspect-ratio:16/9;max-height:100svh;width:100%;overflow:hidden;border-block:1px solid var(--line)}
+.pfilm{position:relative;margin-top:clamp(48px,5vw,80px);aspect-ratio:16/9;max-height:100svh;width:100%;overflow:hidden;background:#fff}
 .pfilm video{width:100%;height:100%;object-fit:cover}
-.pfilm .pill{position:absolute;right:var(--x);bottom:28px;background:rgba(255,255,255,.94);box-shadow:inset 0 0 0 1px var(--line)}
-.dot-h{padding-top:clamp(64px,7vw,112px)}
-.core{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(32px,6vw,104px);align-items:center;margin-top:clamp(52px,6vw,88px)}
-.bezel{position:relative;display:block;width:100%;max-width:420px;aspect-ratio:1;border-radius:50%;background:#DADFE3;padding:5%;box-shadow:inset 0 0 0 8px #EEF1F3}
-.bezel .scr{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0B0B0C}
-.bezel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .5s var(--ease),transform .7s var(--ease)}
-.bezel img.on{opacity:1;transform:none}
-.core .now{font-size:clamp(22px,2.2vw,32px);line-height:1.42;font-weight:800;letter-spacing:-.03em;min-height:2.9em;margin-top:18px;text-wrap:balance}
-.ctl{display:flex;align-items:center;gap:12px;margin-top:22px}
-.ib{width:50px;height:50px;border-radius:50%;background:var(--mist);display:grid;place-items:center;flex:none}
-.ib svg{width:22px;height:22px}
-.dots{display:flex;gap:7px;margin-left:8px}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .35s var(--ease)}
-.dots i.cur{background:var(--ink);width:24px;border-radius:4px}
-.full{margin-top:var(--gap);height:min(100svh,62vw);overflow:hidden}
-.full img{width:100%;height:100%;object-fit:cover}
-.rv img{transform:scale(1.06);transition:transform 1.4s var(--ease)}
-.rv.in img{transform:none}
-.use{padding-top:var(--gap)}
-.use .seg{margin-top:clamp(24px,3vw,36px)}
-.use-ph{position:relative;aspect-ratio:16/9;overflow:hidden;margin-top:24px;background:var(--mist)}
-.use-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
-.use-ph img.on{opacity:1}
-.use-cap{margin-top:16px;font-size:clamp(19px,1.7vw,24px);font-weight:700;letter-spacing:-.025em}
-.pair{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:center;padding-top:var(--gap)}
-.pair .ph{aspect-ratio:3/2;overflow:hidden}
-.pair img{width:100%;height:100%;object-fit:cover}
+.feat{display:grid;gap:clamp(96px,11vw,168px);padding-top:var(--gap)}
+.f-wide .m{aspect-ratio:1600/686}
+.f-wide figcaption{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px clamp(32px,5vw,96px);margin-top:clamp(24px,2.6vw,36px);align-items:start}
+.f-wide figcaption p{color:var(--ink-2);max-width:32em}
+.f-pair{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(36px,6vw,112px);align-items:center}
+.f-pair.rev{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.f-pair .m{aspect-ratio:1}
+.f-tx p{margin-top:20px;color:var(--ink-2);max-width:30em}
+
+/* 하나의 DOT으로, 어디든: 내리는 만큼 Stay → Detach → Carry */
+.usex{position:relative;height:calc(100svh + 150vh);margin-top:clamp(32px,4vw,56px)}
+.use-stk{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,112px);align-items:center}
+.use-ph{position:relative;aspect-ratio:810/880;max-height:calc(100svh - var(--nav) - 48px);justify-self:end;width:100%;max-width:calc((100svh - var(--nav) - 48px)*.92);border-radius:var(--r);overflow:hidden;background:#F2F3F2}
+.use-ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease)}
+.use-ph video.on{opacity:1}
+.seg{position:relative;display:inline-flex;background:var(--stone);border-radius:999px;padding:4px;margin-top:clamp(28px,3vw,40px)}
+.seg button{position:relative;z-index:1;height:46px;padding:0 22px;border-radius:999px;font-family:var(--en);font-weight:600;font-size:16px;color:var(--ink-2);white-space:nowrap;transition:color .35s var(--ease)}
+.seg button.cur{color:#fff}
+.seg .th{position:absolute;top:4px;left:0;height:46px;width:0;border-radius:999px;background:var(--ink);transition:transform .5s var(--ease),width .5s var(--ease)}
+.parts{margin-top:clamp(24px,2.6vw,36px);border-top:1px solid var(--line)}
+.parts li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.55;color:var(--ink-3);transition:color .4s var(--ease)}
+.parts li b{font-family:var(--en);font-weight:600;font-size:18px;letter-spacing:-.02em}
+.parts li.cur{color:var(--ink-2)}
+.parts li.cur b{color:var(--ink)}
 
 /* App */
-.app{margin-top:var(--gap);background:var(--mist);padding-block:clamp(80px,9vw,136px)}
-.appx{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center;margin-top:clamp(44px,5vw,72px)}
-.phone{position:relative;width:100%;max-width:370px;aspect-ratio:400/868;border-radius:58px;background:#141416;padding:12px;box-shadow:inset 0 0 0 2px #2A2A2E;justify-self:center}
-.phone .scr{position:relative;width:100%;height:100%;border-radius:47px;overflow:hidden;background:#fff}
-.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:translateX(100%);transition:transform .55s var(--ease)}
-.phone .scr img.on{transform:none}
-.phone .scr img.out{transform:translateX(-28%)}
-.phone .isl{position:absolute;top:24px;left:50%;width:30%;height:30px;transform:translateX(-50%);border-radius:15px;background:#000;z-index:3}
-.tabs{border-top:1.5px solid var(--ink)}
-.tabs button{display:grid;grid-template-columns:clamp(100px,11vw,160px) 1fr;gap:16px;align-items:baseline;width:100%;padding:20px 0;border-bottom:1px solid #D9E1E6;text-align:left;opacity:.45;transition:opacity .3s}
-.tabs button.cur{opacity:1}
-.tabs b{font-family:var(--display);font-weight:600;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em}
-.tabs span{font-size:clamp(16px,1.3vw,19px);font-weight:800;letter-spacing:-.02em}
-.desc{margin-top:24px;font-size:17.5px;line-height:1.75;color:var(--ink-2);min-height:6em;text-wrap:pretty}
+.app{margin-top:var(--gap);background:var(--stone);padding-block:clamp(96px,11vw,168px)}
+.appx{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(36px,6vw,112px);align-items:center;margin-top:clamp(44px,5vw,80px)}
+.appv{position:relative;aspect-ratio:1;overflow:hidden;background:#fff;border-radius:var(--r)}
+.appv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s var(--ease)}
+.appv video.on{opacity:1}
+.tabs{border-top:1px solid var(--ink)}
+.tab{position:relative;border-bottom:1px solid #D9DDE0}
+.tab>button{display:grid;gap:2px;width:100%;padding:22px 0 20px;text-align:left;color:var(--ink-3);transition:color .3s}
+.tab.cur>button,.tab>button:hover{color:var(--ink)}
+.tab b{font-family:var(--en);font-weight:600;font-size:15px;letter-spacing:-.005em}
+.tab span{font-size:clamp(21px,1.8vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.38;text-wrap:balance}
+.tab .dd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.tab.cur .dd{grid-template-rows:1fr}
+.tab .dd>div{overflow:hidden}
+.tab .dd p{padding-bottom:24px;font-size:16.5px;line-height:1.75;color:var(--ink-2);text-wrap:pretty}
+.tab .pg{position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .3s linear;opacity:0}
+.tab.cur .pg{opacity:1}
+
+/* 서로 다른 하루: 전시 시나리오 세 편 */
+.scn-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,28px);margin-top:clamp(44px,5vw,80px)}
+.scn-g .m{aspect-ratio:1}
+.scn-g figcaption{margin-top:18px;display:grid;gap:2px}
+.scn-g figcaption b{font-size:15px;font-weight:700;color:var(--ink-2)}
+.scn-g figcaption span{font-size:clamp(19px,1.6vw,23px);font-weight:700;letter-spacing:-.03em;line-height:1.42;text-wrap:balance}
+
+/* 구매 직전: 하루 사이의 쉼표. 보이면 일정 사이로 쉼표가 하나씩 끼어든다 */
+.hook-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,112px);align-items:center}
+.hook-sum{margin-top:clamp(28px,3vw,44px);font-size:clamp(22px,2vw,28px);line-height:1.45;font-weight:700;letter-spacing:-.03em;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease) 2.7s,transform .6s var(--ease) 2.7s}
+.hook.in .hook-sum{opacity:1;transform:none}
+.hook-tx .btn{margin-top:clamp(24px,2.6vw,36px)}
+.cal{border-radius:var(--r);background:var(--paper);box-shadow:0 0 0 1px var(--line);padding:22px clamp(16px,2vw,28px) 18px}
+.cal-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 4px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.cal-h b{font-size:19px;letter-spacing:-.02em}
+.cal-h span{font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.cal li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start}
+.cal time{font-family:var(--en);font-size:14px;font-weight:500;color:var(--ink-2);padding-top:11px;font-variant-numeric:tabular-nums}
+.cal li>div,.cmw>div{padding:4px 0}
+.eb2{display:block;padding:10px 16px;border-radius:12px;background:var(--stone);color:var(--ink-2);font-size:15.5px;font-weight:600}
+.ev.t .eb2{padding-block:22px}
+.cb{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px 9px 10px;border-radius:12px;background:#D2FBE9;font-size:16px;font-weight:600;color:var(--ink)}
+.cb img{width:30px;height:30px}
+.cb b{font-weight:800}
+.cb em{font-style:normal;font-size:13.5px;font-weight:700;color:#18866B;white-space:nowrap}
+.cal .cm{display:grid;grid-template-rows:0fr;grid-template-columns:minmax(0,1fr);opacity:0;transform:translateX(18px);transition:grid-template-rows .7s var(--ease),opacity .5s var(--ease),transform .7s var(--out)}
+.cmw{min-height:0;overflow:hidden;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start}
+.cal.in .cm{grid-template-rows:1fr;opacity:1;transform:none}
+.cal.in .cm:nth-of-type(3){transition-delay:.3s}.cal.in .cm:nth-of-type(5){transition-delay:.9s}.cal.in .cm:nth-of-type(7){transition-delay:1.5s}.cal.in .cm:nth-of-type(9){transition-delay:2.1s}
 
 /* 구매 */
-.eb{background:var(--ink);color:#fff;margin-top:0}
-.eb-in{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-block:18px;font-size:16px;font-weight:600}
-.eb-in b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:27px;letter-spacing:-.01em;margin-right:10px;color:var(--sky)}
-.eb-cd{font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.01em}
+.buy{margin-top:var(--gap)}
+.eb{background:var(--ink);color:#fff}
+.eb-in{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-block:16px;font-size:15.5px;font-weight:600}
+.eb-in b{font-weight:700;margin-right:12px;color:var(--sky)}
+.eb-cd{font-family:var(--en);font-variant-numeric:tabular-nums;font-weight:600}
 .buy-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 .stage{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));overflow:hidden;background:#E7FBF5;transition:background .5s var(--ease)}
-.stage img{position:absolute;left:50%;bottom:13%;height:min(74%,66vw);width:auto;max-width:none;opacity:0;transform:translate(-50%,28px) scale(.96);transition:opacity .4s var(--ease),transform .65s var(--spring)}
+.stage img{position:absolute;left:50%;bottom:13%;height:min(74%,66vw);width:auto;max-width:none;opacity:0;transform:translate(-50%,28px) scale(.96);transition:opacity .4s var(--ease),transform .7s var(--out)}
 .stage img.on{opacity:1;transform:translate(-50%,0)}
-.opt{padding:clamp(36px,4vw,60px) var(--x) clamp(40px,4vw,64px) clamp(24px,5vw,88px)}
-.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:14px;font-family:var(--display)}
-.pr b{font-size:clamp(34px,3.2vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1.1}
-.pr s{font-size:19px;color:var(--ink-2)}
-.pr em{font-style:normal;font-size:15px;font-weight:700;background:var(--yellow);border-radius:999px;padding:3px 11px}
+.opt{padding:clamp(40px,4.4vw,72px) var(--x) clamp(40px,4vw,64px) clamp(24px,5vw,96px)}
+.opt h2{font-size:clamp(32px,3.2vw,48px)}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:14px;font-family:var(--en)}
+.pr b{font-size:clamp(32px,3vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.pr s{font-size:18px;color:var(--ink-2)}
+.pr em{font-family:var(--ko);font-style:normal;font-size:14.5px;font-weight:700;color:var(--ink-2)}
 .pday{margin-top:8px;color:var(--ink-2);font-size:16px}
-.opt h4{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-top:clamp(22px,2.2vw,30px)}
+.opt h4{font-size:16.5px;font-weight:700;letter-spacing:-.02em;margin-top:clamp(24px,2.4vw,32px)}
 .opt h4 span{font-weight:500;color:var(--ink-2);margin-left:6px;font-size:15px}
 .colors{display:flex;gap:12px;margin-top:12px}
-.colors button{width:50px;height:50px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transition:transform .35s var(--spring),box-shadow .3s}
-.colors button.cur{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink);transform:scale(1.04)}
-.cname{margin-top:10px;font-size:16px;font-weight:600}
+.colors button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transition:box-shadow .3s}
+.colors button.cur{box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--ink)}
+.cname{margin-top:10px;font-size:15.5px;font-weight:600}
 .mounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.mounts button{position:relative;border-radius:18px;padding:8px 8px 12px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .3s}
-.mounts button.cur{box-shadow:inset 0 0 0 2px var(--ink)}
-.mounts button.cur::after{content:"✓";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;line-height:22px;text-align:center}
+.mounts button{position:relative;border-radius:14px;padding:8px 8px 12px;text-align:center;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s}
+.mounts button.cur{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mounts button.cur::after{content:"✓";position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;line-height:20px;text-align:center}
 .mounts img{width:100%;aspect-ratio:16/10;object-fit:contain;mix-blend-mode:multiply}
-.mounts b{display:block;font-size:15.5px;letter-spacing:-.02em;line-height:1.3;margin-top:4px;font-weight:700}
+.mounts b{display:block;font-size:15px;letter-spacing:-.02em;line-height:1.3;margin-top:4px;font-weight:700}
 .mounts span{display:block;font-size:13.5px;color:var(--ink-2);font-weight:500;line-height:1.35}
-.mall{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 16px;border-radius:14px;background:var(--mist);font-size:15.5px;font-weight:700;letter-spacing:-.02em;transition:background .3s,color .3s}
+.mall{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 16px;border-radius:12px;background:var(--stone);font-size:15px;font-weight:700;letter-spacing:-.02em;transition:background .3s,color .3s}
 .mall.cur{background:var(--ink);color:#fff}
-.mall span{font-family:var(--display);font-weight:600}
+.mall span{font-family:var(--en);font-weight:600}
 .mall s{opacity:.55;font-weight:500;margin-right:6px}
-.perks{margin-top:clamp(18px,2vw,26px);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:5px;font-size:15.5px}
-.perks li{padding-left:18px;position:relative;line-height:1.5}
-.perks li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--sky-edge)}
+.perks{margin-top:clamp(18px,2vw,26px);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:4px;font-size:15px;color:var(--ink-2)}
+.perks li{padding-left:16px;position:relative;line-height:1.55}
+.perks li::before{content:"";position:absolute;left:0;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
 .total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .total span{font-weight:700}
-.total b{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-.035em}
-.saved{text-align:right;font-size:15px;font-weight:700;color:#0E8FB8;min-height:1.4em}
+.total b{font-family:var(--en);font-size:28px;font-weight:600;letter-spacing:-.035em}
+.saved{text-align:right;font-size:14.5px;font-weight:600;color:var(--ink-2);min-height:1.4em}
 .buy-btn{width:100%;margin-top:12px}
 .opt .note{margin-top:10px;font-size:14px;color:var(--ink-2);text-align:center}
-.faq{padding-top:var(--gap)}
-[hidden]{display:none!important}
-.faq-tabs{display:flex;gap:6px;margin-top:clamp(24px,3vw,36px)}
-.faq-tabs button{padding:10px 18px;border-radius:999px;font-weight:700;font-size:15.5px;background:var(--mist);transition:background .25s,color .25s}
-.faq-tabs button[aria-selected=true]{background:var(--ink);color:#fff}
-.faq-l{margin-top:clamp(16px,2vw,24px);border-top:1.5px solid var(--ink)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:clamp(18px,1.6vw,22px);font-weight:800;letter-spacing:-.025em;line-height:1.4;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;transition:transform .3s var(--ease)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 40px 24px 0;color:var(--ink-2);max-width:44em;text-wrap:pretty}
 
-/* 마무리 */
-.end{margin-top:var(--gap);background:var(--sky);overflow:hidden;padding-top:clamp(72px,8vw,120px)}
+.faq-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,80px);margin-top:clamp(36px,4vw,60px);align-items:start}
+.faq-c>h3{font-size:15px;font-weight:700;letter-spacing:0;color:var(--ink-2);margin-bottom:12px}
+.faq-l{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:clamp(18px,1.5vw,21px);font-weight:700;letter-spacing:-.025em;line-height:1.4;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--en);font-weight:300;font-size:28px;line-height:1;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 40px 24px 0;color:var(--ink-2);font-size:16.5px;max-width:44em;text-wrap:pretty}
+
+/* 이야기: 브랜드 필름 · 리서치 */
+.story-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:start;margin-top:clamp(40px,4.4vw,64px)}
+.story-g>*{display:block;width:100%;text-decoration:none;text-align:left}
+.story-g .m{aspect-ratio:16/9}
+.story-g .m img{transition:transform 1.2s var(--out)}
+.story-g>*:hover .m img{transform:scale(1.03)}
+.play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--ink)}
+.play::before{content:"";position:absolute;left:29px;top:24px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+.rmap{display:grid;align-content:center;gap:16px;background:var(--stone);padding-inline:clamp(14px,5%,52px)}
+.rmap .rl,.rmap .rt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.rmap .rl{position:relative;justify-items:center}
+.rmap .rl::before,.rmap .rl::after{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:50%;height:1.5px;margin-top:-.75px;background:#D4D8DC}
+.rmap .rl::after{background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s var(--ease)}
+.rmap i{position:relative;z-index:1;width:clamp(12px,1.3vw,18px);aspect-ratio:1;border-radius:50%;background:var(--stone);box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .3s var(--ease)}
+.rmap i:first-child{background:var(--ink)}
+.rmap i:nth-child(2){transition-delay:.18s}.rmap i:nth-child(3){transition-delay:.36s}.rmap i:nth-child(4){transition-delay:.54s}.rmap i:nth-child(5){transition-delay:.72s}.rmap i:nth-child(6){transition-delay:.9s}
+.rmap .rt{text-align:center}
+.rmap em{font-style:normal;font-size:clamp(12px,1vw,14.5px);font-weight:600;letter-spacing:-.02em;line-height:1.35;padding-inline:2px;color:var(--ink-2)}
+.story-g>a:hover .rmap .rl::after{transform:scaleX(1)}
+.story-g>a:hover .rmap i{background:var(--ink)}
+.story-g .cap{display:grid;gap:4px;margin-top:18px}
+.story-g .cap b{font-size:clamp(20px,1.7vw,25px);font-weight:700;letter-spacing:-.03em;line-height:1.38}
+.story-g .cap span{color:var(--ink-2);font-size:16px;line-height:1.6}
+
+/* 마무리: 전시 엔딩 영상(QR 없는 판) */
+.end{padding-top:var(--gap)}
 .end-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.end-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-weight:600}
-.giant{display:block;width:calc(100vw - var(--x)*2);height:auto;margin:clamp(40px,6vw,88px) var(--x) clamp(24px,3vw,44px);filter:brightness(0) opacity(.86)}
-footer{background:var(--ink);color:rgba(255,255,255,.72);padding-block:36px calc(32px + env(safe-area-inset-bottom,0px));font-size:13.5px}
+.end-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-weight:600;color:var(--ink-2);font-size:16px}
+.endv{margin-top:clamp(40px,5vw,80px);aspect-ratio:1600/666;overflow:hidden;background:#fff}
+.endv video{width:100%;height:100%;object-fit:cover}
+footer{background:var(--ink);color:rgba(255,255,255,.66);padding-block:36px calc(32px + env(safe-area-inset-bottom,0px));font-size:13.5px}
 footer .row{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
 footer b{color:#fff;font-weight:700}
 
-/* 영상·주문 창 */
+/* 영상 창 */
 dialog{border:0;padding:0;color:inherit}
-dialog::backdrop{background:rgba(10,10,12,.72)}
+dialog::backdrop{background:rgba(10,10,12,.8)}
 #player{width:100vw;height:100dvh;max-width:none;max-height:none;background:#000}
 #player[open]{display:grid;place-items:center}
 #player video{width:100%;height:100%;object-fit:contain}
-#player .x-btn{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);font-size:22px;text-align:center;z-index:2}
+#player .x-btn{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);font-size:24px;line-height:48px;text-align:center;z-index:2}
 
 @media (max-width:1080px){
-  .links{gap:20px}
-  .who-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .who-l{grid-column:1/-1}
+  .links{gap:22px}
 }
 @media (max-width:860px){
-  :root{--nav:60px;--x:20px}
+  :root{--nav:58px;--gap:104px}
   body{font-size:17px}
-  .links,.nav>.pill{display:none}
+  .links,.nav>.btn{display:none}
   .burger{display:block}
-  .logo img{height:22px}
-  .hero{display:flex;flex-direction:column;padding-top:calc(var(--nav) + 24px)}
-  .slogan{font-size:clamp(46px,14.6vw,92px)}
-  .slogan br{display:none}
-  .hero-foot{position:static;padding:22px var(--x) 0;width:auto}
-  .lineup{--lh:min(54vw,44svh);position:static;margin:auto auto 0;justify-content:center;width:100%;padding-top:24px;box-sizing:content-box}
-  .stk{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,56fr) minmax(0,44fr)}
-  .stk .ph{order:-1}
-  .stk .tx{padding:20px var(--x) 0;align-self:start;gap:18px}
-  .dcap{min-height:0;font-size:clamp(24px,6.6vw,34px)}
-  .duo,.who-g,.vals,.res-in,.how-g,.core,.pair,.appx,.buy-g{grid-template-columns:minmax(0,1fr)}
-  .duo .im{height:92vw}
-  .duo .app{margin-top:40px}
-  .duo .app figcaption{padding-left:var(--x)}
-  .rec{min-height:360px}
-  .res-core{width:min(82%,330px)}
-  .res-btn button{height:52px;padding:0 18px 0 10px;font-size:16px}
-  .res-btn button img{width:30px;height:30px}
-  .res-out{min-height:0}
-  .eb-in{font-size:14.5px;padding-block:14px}
-  .eb-in b{font-size:23px}
-  .jg{max-width:none}
-  .jph{aspect-ratio:4/3}
-  .bezel{max-width:320px;margin:0 auto}
-  .full{height:92vw}
-  .use-ph{aspect-ratio:4/3}
-  .pair .ph{order:-1}
-  .pfilm{aspect-ratio:4/3}
-  .pfilm .pill{bottom:14px}
-  .phone{max-width:300px;border-radius:50px}
-  .phone .scr{border-radius:40px}
-  .tabs button{grid-template-columns:116px 1fr;padding:15px 0}
+  .logo img{height:20px}
+  .head,.hero-row,.res-g,.duo,.f-pair,.f-pair.rev,.f-wide figcaption,.appx,.buy-g,.story-g,.hook-g,.faq-g,.vals{grid-template-columns:minmax(0,1fr)}
+  .head .lead{justify-self:start}
+  .hero{padding-top:calc(var(--nav) + 28px)}
+  .hero h1{font-size:clamp(46px,13.4vw,84px)}
+  .hero-ph{height:auto;aspect-ratio:4/3.4;margin-top:28px}
+  .hero-ph img{object-position:34% 30%}
+  .emp{height:220vh}
+  .emp-tx .ln{font-size:clamp(27px,7.4vw,40px)}
+  .stmt-p{font-size:clamp(27px,7.2vw,40px)}
+  .vals{gap:28px}
+  .res-tx{display:contents}
+  .res-tx h2{order:1}.res-tx .lead{order:2}.res-g .dotp{order:3;width:min(100%,420px);margin-top:8px}.res-l{order:4}.res-ex{order:5}
+  .res-g{gap:0}
+  .duo{gap:56px}
+  .dos li{grid-template-columns:6em minmax(0,1fr)}
+  .f-pair.rev .f-tx{order:1}
+  .f-wide .m{aspect-ratio:4/3}
+  .use-stk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:0;padding-block:12px}
+  .use-stk .use-ph{order:-1;justify-self:center;max-height:44svh;max-width:calc(44svh*.92)}
+  .use-tx h2{font-size:clamp(26px,7vw,34px);margin-top:16px}
+  .use-tx .lead{display:none}
+  .seg{margin-top:14px}
+  .seg button{height:42px;padding:0 18px;font-size:15px}
+  .seg .th{height:42px}
+  .parts li{padding:11px 0;font-size:15px}
+  .scn-g{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--x)*-1);padding-inline:var(--x);scroll-padding-inline:var(--x)}
+  .scn-g::-webkit-scrollbar{display:none}
+  .scn-g>*{scroll-snap-align:start}
+  .appv{margin-inline:calc(var(--x)*-1);border-radius:0}
+  .cb{grid-template-columns:26px minmax(0,1fr);font-size:15px}
+  .cb img{width:26px;height:26px}
+  .cb em{grid-column:2;margin-top:-6px}
   .stage{position:relative;top:auto;height:104vw}
   .stage img{height:82%;bottom:8%}
   .opt{padding:36px var(--x) 8px}
   .faq details p{padding-right:0}
-  .pill.lg{height:52px;padding:0 24px;font-size:16px}
+  .story-g{gap:44px}
+  .endv{aspect-ratio:4/3}
   footer .row{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  .emp-tx .ln{opacity:1;transform:none}
+  .stmt-p .w{color:var(--ink)}
 }
 </style>
 </head>
@@ -370,169 +409,189 @@ dialog::backdrop{background:rgba(10,10,12,.72)}
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="COMMA 맨 위로"><img src="assets/brand/logo-h.svg" alt="COMMA"></a>
   <nav class="links" aria-label="주요 메뉴">
-    <a href="#about">About</a><a href="#vision">Vision</a><a href="#how">How it works</a><a href="#dot">DOT</a><a href="#app">App</a><a href="#buy">Buy</a><a class="ext" href="research.html" target="_blank" rel="noopener" title="새 탭에서 열려요">Research <span aria-hidden="true">↗</span></a>
+    <a href="#about">About</a><a href="#how">How it works</a><a href="#dot">DOT</a><a href="#app">App</a><a href="#buy">Buy</a><a class="ext" href="research.html" target="_blank" rel="noopener" title="새 탭에서 열려요">Research ↗</a>
   </nav>
-  <a class="pill ink" href="#buy">구매하기</a>
+  <a class="btn ink sm" href="#buy">구매하기</a>
   <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
-  <span class="bar" id="bar"></span>
 </header>
 
 <div class="sheet" id="sheet" hidden>
   <button class="close" id="sheetClose" aria-label="메뉴 닫기">×</button>
   <a href="#about">About<span>COMMA 소개</span></a>
-  <a href="#vision">Vision<span>비전 · 회복 자원</span></a>
-  <a href="#how">How it works<span>이용 흐름</span></a>
+  <a href="#how">How it works<span>DOT과 앱 · 네 걸음</span></a>
   <a href="#dot">DOT<span>디바이스</span></a>
   <a href="#app">App<span>COMMA App</span></a>
   <a href="#buy">Buy<span>구성 · 자주 묻는 질문</span></a>
-  <a class="ext" href="research.html" target="_blank" rel="noopener">Research ↗<span>리서치 과정</span></a>
-  <a class="pill ink lg" href="#buy">구매하기</a>
+  <a href="research.html" target="_blank" rel="noopener">Research ↗<span>리서치 과정</span></a>
+  <a class="btn ink" href="#buy">구매하기</a>
 </div>
 
 <main>
 
 <section class="hero" id="top">
-  <div class="x"><h1 class="slogan">A small <i>break</i> for <br>your everyday <i>flow.</i></h1></div>
-  <div class="hero-foot">
-    <p class="hero-sub">쉬어야 할 때를 먼저 알아차리고, 지금 할 수 있는 작은 회복을 건네는 디바이스와 앱</p>
-    <p class="hero-eb" id="heroEb"></p>
-    <div class="hero-cta">
-      <a class="pill ink lg" href="#buy">구매하기</a>
-      <button class="pill line lg" data-film="assets/video/brandfilm.mp4">브랜드 필름 보기</button>
+  <div class="hero-row x">
+    <h1>바쁜 하루에,<br>쉼표 하나.</h1>
+    <div class="hero-side">
+      <p>쉬어야 할 때를 먼저 알아차리고, 지금 할 수 있는 작은 회복을 건네는 디바이스 DOT과 COMMA App.</p>
+      <div class="hero-cta">
+        <a class="btn ink" href="#about">COMMA 알아보기</a>
+        <button type="button" class="tl" data-film="assets/media/brandfilm.mp4"><i><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg></i>브랜드 필름</button>
+      </div>
     </div>
   </div>
-  <div class="lineup" id="lineup"></div>
+  <div class="hero-ph"><img src="assets/v6/hero.webp" alt="손으로 민트 DOT을 Dock에서 들어 올리는 모습" fetchpriority="high"></div>
 </section>
 
-<!-- About: 내 하루에 공감 → COMMA 정의 → 나에게 맞는 쉼 -->
 <section id="about">
-  <div class="day" id="day"><div class="stk">
-    <div class="tx"><div class="prog" id="dayProg"></div><p class="dcap" id="dayCap"></p></div>
-    <div class="ph" id="dayPh"></div>
-  </div></div>
-
-  <div class="intro x">
-    <h2>COMMA는 오늘의 나에게 필요한 회복을 먼저 알아봐요.</h2>
-    <p class="lead">무엇이 부족한지 몰라도, 뭘 해야 할지 직접 찾아 나서지 않아도 괜찮아요. 일상과 상태를 살피고, 지금의 생활과 에너지로 부담 없이 시작할 수 있는 활동을 건네요.</p>
-  </div>
-  <div class="duo">
-    <figure>
-      <div class="im rv"><img src="assets/v3/dot-teal-desk-closeup.webp" alt="책상 위에서 회복을 안내하는 DOT" loading="lazy"></div>
-      <figcaption><b>DOT</b><span>책상 위에, 손목과 가방에 함께 머물며 내 상태를 살피고 회복의 순간을 남겨요.</span></figcaption>
-    </figure>
-    <figure class="app">
-      <div class="im"><img src="assets/v3/app-home-status.webp" alt="네 가지 회복 자원을 보여 주는 COMMA 앱 홈" loading="lazy"></div>
-      <figcaption><b>COMMA App</b><span>회복 추천부터 일정 연계, 기록과 탐색까지 한곳에서 이어져요.</span></figcaption>
-    </figure>
-  </div>
-
-  <div class="who x">
-    <h2>나의 하루는<br>어디에 가까운가요?</h2>
-    <p class="lead">하루를 골라 보세요. COMMA가 무엇을 살피고, 어떤 쉼을 건네는지 보여 드릴게요.</p>
-    <div class="seg" id="segWho" role="group" aria-label="나의 하루 고르기"><span class="th"></span></div>
-    <div class="who-g">
-      <div class="who-l fade" id="whoL"><p class="pain" id="whoPain"></p><p class="after" id="whoAfter"></p></div>
-      <ul class="inp" id="inp" aria-label="COMMA가 살피는 것">
-        <li data-k="state"><i></i><div><b>지금의 회복 상태</b><span>신체·정서·여가·관계 자원</span></div></li>
-        <li data-k="time"><i></i><div><b>일정과 남은 시간</b><span>오늘 일정 사이의 여유</span></div></li>
-        <li data-k="place"><i></i><div><b>지금 있는 곳</b><span>위치와 주변에서 들를 수 있는 장소</span></div></li>
-        <li data-k="log"><i></i><div><b>지난 회복 기록</b><span>전에 해 보고 좋았던 활동</span></div></li>
-      </ul>
-      <div class="rec fade" id="rec" aria-live="polite"></div>
+  <div class="emp" id="emp">
+    <div class="emp-in">
+      <video src="assets/v6/empathy.mp4" poster="assets/v6/empathy.webp" muted loop playsinline preload="metadata" data-auto aria-hidden="true"></video>
+      <p class="emp-tx"><span class="ln">우리는 하루를 채우는 데 익숙하지만,</span><span class="ln">나를 돌보는 데는 서툴러요.</span><span class="ln sm">해야 할 일은 잘 챙기면서 내 상태는 자꾸 뒤로 미뤄요. 쉬어야 한다는 건 알아도, 무엇이 부족한지, 뭘 해야 쉬어지는지 막막하죠.</span></p>
     </div>
-    <div class="who-cta"><a class="pill ink lg" href="#buy">나의 DOT 고르기</a></div>
   </div>
-</section>
 
-<!-- Vision: 브랜드가 지향하는 것 + 네 가지 회복 자원 -->
-<section id="vision">
-  <div class="vision"><div class="x">
-    <h2>하루에 자연스럽게 녹아들어, 나의 균형을 함께 챙기는 존재가 되려고 해요.</h2>
-    <p class="lead" style="color:var(--ink)">회복의 모습은 사람마다 달라요. 누군가에게는 혼자 보내는 조용한 시간이, 누군가에게는 좋아하는 활동이나 소중한 사람과의 만남이 회복이 되니까요.</p>
+  <div class="stmt x" id="vision">
+    <p class="stmt-p" id="stmt">COMMA는 하루에 자연스럽게 녹아들어, 나의 균형을 함께 챙기는 존재가 되려고 해요. 무엇이 부족한지 몰라도, 뭘 해야 할지 찾아 나서지 않아도 괜찮아요.</p>
     <ul class="vals">
       <li><b>Detect</b><span>회복 자원이 흔들리는 신호를 먼저 알아차려요.</span></li>
       <li><b>Reconstruct</b><span>회복 행동으로 비어 있는 자원을 다시 채워요.</span></li>
       <li><b>Connect</b><span>나에게 맞는 회복으로 일상을 이어가요.</span></li>
     </ul>
-  </div></div>
+  </div>
 
-  <div class="res" id="res">
-    <div class="res-in x">
-      <div>
+  <div class="sec x" id="res">
+    <div class="res-g">
+      <div class="res-tx">
         <h2>요즘 어떤 쪽이<br>가장 비어 있나요?</h2>
-        <div class="res-btn" id="resBtn"></div>
-        <div class="res-out fade" id="resOut"></div>
+        <p class="lead" style="margin-top:20px">회복의 모습은 사람마다 달라요. COMMA는 일상을 네 가지 회복 자원으로 나눠 살피고, 지금 비어 있는 쪽을 먼저 채우도록 도와요.</p>
+        <div class="res-l" id="resL" role="radiogroup" aria-label="회복 자원"></div>
+        <p class="res-ex" id="resEx" aria-live="polite"></p>
       </div>
-      <div class="res-core" aria-hidden="true"><div class="bezel"><span class="scr" id="resScr"></span></div></div>
+      <div class="dotp rv" aria-hidden="true"><span class="dotm"><span class="bd"></span><span class="scr" id="resScr"></span></span></div>
     </div>
   </div>
 </section>
 
-<section class="how x" id="how">
-  <h2>작은 회복이 다음 회복으로<br>이어지는 네 걸음</h2>
-  <div class="how-g">
-    <div class="jg" id="jg">
-      <button class="jd" data-j="0"><span><b>01</b>알아차리기</span></button>
-      <button class="jd" data-j="1"><span><b>02</b>발견하고<br>실천하기</span></button>
-      <button class="jd" data-j="3"><span><b>04</b>다시<br>발견하기</span></button>
-      <button class="jd" data-j="2"><span><b>03</b>기록하기</span></button>
+<section class="sec x sys" id="how">
+  <div class="head">
+    <h2>곁에 두는 DOT,<br>이어 주는 COMMA App</h2>
+    <p class="lead">DOT은 일상 곁에서 내 상태를 살피고 회복의 순간을 남겨요. 앱은 그 기록을 바탕으로 나에게 맞는 회복을 고르고, 계획하고, 돌아보게 해요.</p>
+  </div>
+  <div class="m rv"><video data-auto src="assets/v6/system.mp4" poster="assets/v6/system.webp" muted loop playsinline preload="none" aria-label="Dock 위 DOT 주위로 회복 화면들이 떠오르고, COMMA 앱 화면으로 이어지는 영상"></video></div>
+  <div class="duo">
+    <div>
+      <h3>DOT</h3>
+      <p class="role">곁에서 내 상태를 살피고, 회복의 순간을 남기는 작은 디바이스</p>
+      <ul class="dos"><li><b>먼저 알림</b><span>일정과 생활 패턴을 살펴, 쉬어야 할 때를 먼저 알려 줘요.</span></li><li><b>자원 확인</b><span>신체·정서·여가·관계, 네 가지 회복 자원이 얼마나 남았는지 작은 화면으로 바로 봐요.</span></li><li><b>순간 기록</b><span>카메라로 회복의 순간을 찍으면 활동과 모은 자원이 기록으로 남아요.</span></li><li><b>어디든 함께</b><span>책상 위 Dock에 두고 쓰다가, Mount에 끼워 손목이나 가방에 달고 나가요.</span></li></ul>
     </div>
-    <div><div class="jph" id="jph"></div><div class="jt fade" id="jt"></div></div>
+    <div>
+      <h3>COMMA App</h3>
+      <p class="role">나에게 맞는 회복을 고르고, 계획하고, 돌아보는 곳</p>
+      <ul class="dos"><li><b>맞춤 추천</b><span>지금 상태와 일정, 위치를 보고 할 수 있는 회복 활동을 추천해요.</span></li><li><b>회복 계획</b><span>캘린더와 이어, 일정 사이 빈 시간에 회복을 계획해요.</span></li><li><b>메모리</b><span>DOT으로 남긴 기록을 모아 다시 돌아봐요.</span></li><li><b>함께하기</b><span>친구와 기록을 나누고, 챌린지로 새로운 회복을 함께 해 봐요.</span></li></ul>
+    </div>
   </div>
 </section>
 
-<section class="dot" id="dot">
-  <div class="pfilm">
-    <video id="pfilm" src="assets/video/dot-film.mp4" poster="assets/v3/render/dot-film-poster.webp" muted loop playsinline preload="metadata"></video>
-    <button class="pill" data-film="assets/video/dot-film.mp4">소리와 함께 보기</button>
+<section class="sec x how" aria-label="네 걸음">
+  <div class="head">
+    <h2>작은 회복이 다음 회복으로<br>이어지는 네 걸음</h2>
+    <p class="lead">내 상태를 살피는 것에서 시작해, 지금 필요한 회복을 제안하고 실천한 경험을 기록해요. 쌓인 기록은 도움이 됐던 활동을 돌아보는 데 쓰이고, 다음 제안에도 반영돼요.</p>
   </div>
-  <div class="dot-h x">
+  <div class="m w rv"><video data-auto src="assets/v6/journey.mp4" poster="assets/v6/journey.webp" muted loop playsinline preload="none" aria-label="알아차리기, 발견하고 실천하기, 기록하기, 다시 발견하기. 네 걸음을 차례로 보여 주는 영상"></video></div>
+</section>
+
+<section class="sec" id="dot">
+  <div class="head x">
     <h2>평소엔 시계처럼 곁에 있다가,<br>필요할 때만 말을 걸어요.</h2>
-    <p class="lead">DOT은 내 일상과 상태를 살피고, 필요한 회복 자원을 안내하고, 회복의 순간을 남기게 돕는 디바이스예요. 작은 화면이라 하던 일의 흐름을 크게 방해하지 않아요.</p>
-  </div>
-  <div class="core x">
-    <button class="bezel" id="coreBz" aria-label="다음 화면 보기"><span class="scr" id="coreScr"></span></button>
     <div>
-      <h3>필요한 순간에, 가볍게 확인하는 나의 상태</h3>
-      <p class="now fade" id="coreNow"></p>
-      <div class="ctl">
-        <button class="ib" id="coreP" aria-label="이전 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="ib" id="coreN" aria-label="다음 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-        <div class="dots" id="coreDots"></div>
-      </div>
+      <p class="lead">DOT은 내 일상과 상태를 살피고, 필요한 회복 자원을 안내하고, 회복의 순간을 남기게 돕는 디바이스예요. 작은 화면이라 하던 일의 흐름을 크게 방해하지 않아요.</p>
+      <p style="margin-top:22px"><button type="button" class="tl" data-film="assets/video/dot-film.mp4"><i><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg></i>소리와 함께 보기</button></p>
     </div>
   </div>
-  <div class="full rv"><img src="assets/img/dot-room.webp" alt="거실 선반 위에 놓인 DOT" loading="lazy"></div>
-  <div class="use x">
-    <h2>하나의 Core로,<br>어디든 함께</h2>
-    <div class="seg" id="segUse" role="group" aria-label="DOT을 쓰는 모습"><span class="th"></span><button>Stay</button><button>Detach</button><button>Carry</button></div>
+  <div class="pfilm"><video id="pfilm" src="assets/video/dot-film.mp4" poster="assets/v3/render/dot-film-poster.webp" muted loop playsinline preload="metadata" aria-label="DOT 제품 필름"></video></div>
+
+  <div class="feat x">
+    <figure class="f-wide">
+      <div class="m rv"><video data-auto src="assets/v6/core.mp4" poster="assets/v6/core.webp" muted loop playsinline preload="none" aria-label="DOT 화면이 시계에서 회복 자원 안내, 회복 탐색, 앱으로 이어 받기까지 바뀌는 모습"></video></div>
+      <figcaption><h3>필요한 순간에,<br>가볍게 확인하는 나의 상태</h3><p>평소에는 시계나 내가 고른 화면을 띄워 두다가, 회복 자원이 줄어들면 지금 채워야 할 자원과 할 만한 활동을 먼저 알려 줘요. 더 자세한 안내는 앱으로 이어 받아요.</p></figcaption>
+    </figure>
+    <div class="f-pair">
+      <div class="m rv"><video data-auto src="assets/v6/collect.mp4" poster="assets/v6/collect.webp" muted loop playsinline preload="none" aria-label="DOT 카메라로 친구들과 사진을 남기자 모은 회복 자원이 화면에 나타나는 모습"></video></div>
+      <div class="f-tx"><h3>찍기만 하면,<br>기록은 COMMA가 남겨요.</h3><p>회복 활동을 마치면 DOT이 기록을 제안해요. 원할 때 DOT의 카메라로 사진이나 영상을 남기면, 활동 내용을 바탕으로 회복 기록을 대신 써 줘요. 모은 기록은 언제든 다시 돌아볼 수 있어요.</p></div>
+    </div>
+    <figure class="f-wide">
+      <div class="m rv"><video data-auto src="assets/v6/edit.mp4" poster="assets/v6/edit.webp" muted loop playsinline preload="none" aria-label="회복 기록의 이름을 말하기와 손글씨로 고치는 DOT 화면"></video></div>
+      <figcaption><h3>말하거나 적어서,<br>기록을 바로 고쳐요.</h3><p>남긴 기록의 이름을 바꾸고 싶을 땐 DOT에 말하거나 화면에 손글씨로 적으면 돼요. 작은 화면에서도 몇 번의 손짓이면 끝나요.</p></figcaption>
+    </figure>
+    <div class="f-pair rev">
+      <div class="f-tx"><h3>나의 취향에 맞춰,<br>더 나답게</h3><p>회복의 방식이 저마다 다르듯, 마음이 편안해지는 색과 분위기도 모두 달라요. 그래서 DOT의 디자인에도 각자의 취향을 담았어요. 나에게 가장 자연스러운 모습으로, 일상 속 작은 회복의 순간을 함께해요.</p></div>
+      <div class="m rv"><video data-auto src="assets/media/designed-for-you.mp4" poster="assets/media/designed-for-you.webp" muted loop playsinline preload="none" aria-label="퍼플·블루·민트·라임 DOT과 각자 다른 화면"></video></div>
+    </div>
+  </div>
+
+  <div class="usex x" id="usex"><div class="use-stk">
+    <div class="use-tx">
+      <h2>하나의 DOT으로,<br>어디든 함께</h2>
+      <p class="lead" style="margin-top:20px">평소에는 Dock에 세워 두고, 나갈 때는 분리해 Mount에 끼우면 돼요. 하나의 DOT이 어디서든 같은 기록을 이어 가요.</p>
+      <div class="seg" id="segUse" role="group" aria-label="DOT을 쓰는 모습. 아래로 내리면 다음 장면으로 넘어가요"><span class="th"></span><button type="button">Stay</button><button type="button">Detach</button><button type="button">Carry</button></div>
+      <ul class="parts" id="parts">
+        <li><b>Dock</b><span>책상 위에 DOT을 세워 두는 거치대. 평소에는 여기서 일상을 함께해요.</span></li>
+        <li><b>DOT</b><span>내 상태를 살피고 회복의 순간을 남기는 본체. 나갈 때는 Dock에서 분리해요.</span></li>
+        <li><b>Mount</b><span>워치 스트랩·키링·클립. DOT을 끼워 손목이나 가방에 달고 나가요.</span></li>
+      </ul>
+    </div>
     <div class="use-ph" id="usePh">
-      <img class="on" src="assets/img/dot-imac.webp" alt="책상 위 Dock에 거치된 DOT">
-      <img src="assets/v3/dot-core-detach-hand.webp" alt="손으로 Dock에서 Core를 분리하는 모습" loading="lazy">
-      <img src="assets/img/dot-mount.webp" alt="워치 스트랩과 키링 Mount에 끼운 Core" loading="lazy">
+      <video class="on" src="assets/v6/part-dock.mp4" poster="assets/v6/part-dock.webp" muted loop playsinline preload="none" aria-label="Dock에 끼운 DOT"></video>
+      <video src="assets/v6/part-dot.mp4" poster="assets/v6/part-dot.webp" muted loop playsinline preload="none" aria-label="DOT 본체"></video>
+      <video src="assets/v6/part-mount.mp4" poster="assets/v6/part-mount.webp" muted loop playsinline preload="none" aria-label="워치 스트랩과 키링 Mount에 끼운 DOT"></video>
     </div>
-    <p class="use-cap fade" id="useCap"></p>
-  </div>
-  <div class="pair x">
-    <div class="ph rv"><img src="assets/img/friends.webp" alt="친구들과 키링 Mount를 단 Core로 사진을 남기는 모습" loading="lazy"></div>
-    <div>
-      <h2>찍기만 하면,<br>기록은 COMMA가 남겨요.</h2>
-      <p class="lead">회복 활동을 마치면 앱이나 DOT이 기록을 제안해요. 원할 때 Core의 카메라로 사진이나 영상을 남기면, AI가 활동 내용을 바탕으로 회복 기록을 대신 써 줘요. 모은 기록은 언제든 다시 돌아볼 수 있어요.</p>
-    </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="app" id="app"><div class="x">
-  <h2>나에게 맞는 회복을 발견하고,<br>일상에 더해요.</h2>
+  <div class="head">
+    <h2>나에게 맞는 회복을 발견하고,<br>일상에 더해요.</h2>
+    <p class="lead">COMMA App은 오늘의 상태와 일정, 지난 기록을 함께 보고 회복을 제안해요. 혼자 하는 회복도, 함께하는 회복도 여기서 이어져요.</p>
+  </div>
   <div class="appx">
-    <div class="phone"><div class="scr" id="phScr"></div><span class="isl"></span></div>
-    <div><div class="tabs" id="tabs"></div><p class="desc fade" id="appDesc"></p></div>
+    <div class="appv" id="appV"></div>
+    <div class="tabs" id="tabs"></div>
   </div>
 </div></section>
 
+<section class="sec x" aria-label="서로 다른 하루">
+  <div class="head">
+    <h2>서로 다른 하루,<br>각자의 방식으로 채워가는 회복</h2>
+    <p class="lead">학생부터 직장인까지, 일상과 생활 패턴이 다르면 필요한 회복의 모습도 달라져요. COMMA는 각자의 상황과 취향을 살펴, 일상에 맞는 회복을 찾고 실천하게 도와요.</p>
+  </div>
+  <div class="scn-g">
+    <figure><div class="m w rv"><video data-auto data-once src="assets/v6/scn-campus.mp4" poster="assets/v6/scn-campus.webp" muted playsinline preload="none" aria-label="캠퍼스 산책길을 걷고 잔디밭에서 친구들과 쉬는 대학생의 사진들"></video></div>
+      <figcaption><b>대학생</b><span>바쁜 캠퍼스 생활 속, 잠시 나를 위한 시간</span></figcaption></figure>
+    <figure><div class="m w rv"><video data-auto data-once src="assets/v6/scn-office.mp4" poster="assets/v6/scn-office.webp" muted playsinline preload="none" aria-label="업무 사이 근처 서점에 들러 사진집을 펼친 직장인의 사진들"></video></div>
+      <figcaption><b>직장인</b><span>반복되는 업무 사이, 잊고 있던 나의 취향을 다시 만나다</span></figcaption></figure>
+    <figure><div class="m w rv"><video data-auto data-once src="assets/v6/scn-school.mp4" poster="assets/v6/scn-school.webp" muted playsinline preload="none" aria-label="친구와 웃고 문구점에 들르고 따뜻한 음료를 마시는 고등학생의 사진들"></video></div>
+      <figcaption><b>고등학생</b><span>공부로 가득한 하루 속, 나만의 작은 즐거움을 발견하다</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="sec x hook" aria-label="하루 사이의 쉼표">
+  <div class="hook-g">
+    <div class="hook-tx">
+      <h2>꽉 찬 하루에도,<br>쉼표 찍을 틈은 있어요.</h2>
+      <p class="lead" style="margin-top:22px">COMMA는 일정 사이 빈틈과 지금의 내 상태를 함께 보고, 그 자리에 들어갈 만큼 작은 회복을 건네요. 쉬는 시간을 따로 내지 않아도, 하루가 조금씩 가벼워져요.</p>
+      <p class="hook-sum">따로 시간을 내지 않고도<br>오늘 45분을 쉬었어요.</p>
+      <a class="btn ink" href="#buy">나의 DOT 고르기</a>
+    </div>
+    <div class="cal" id="cal">
+      <div class="cal-h"><b>오늘</b><span>COMMA가 찾은 쉼표 4개</span></div>
+      <ol><li class="ev"><time>08:00</time><div><span class="eb2">이동</span></div></li><li class="ev t"><time>09:00</time><div><span class="eb2">오전 일정</span></div></li><li class="cm"><div class="cmw"><time>12:00</time><div><span class="cb"><img src="assets/brand/icon-body.svg" alt=""><span><b>10분</b> 산책길 걷기</span><em>신체 자원</em></span></div></div></li><li class="ev"><time>12:20</time><div><span class="eb2">점심</span></div></li><li class="cm"><div class="cmw"><time>13:00</time><div><span class="cb"><img src="assets/brand/icon-relation.svg" alt=""><span><b>5분</b> 친구와 밸런스 게임</span><em>관계 자원</em></span></div></div></li><li class="ev t"><time>13:30</time><div><span class="eb2">오후 일정</span></div></li><li class="cm"><div class="cmw"><time>17:30</time><div><span class="cb"><img src="assets/brand/icon-mind.svg" alt=""><span><b>10분</b> 음악 들으며 바람 쐬기</span><em>정서 자원</em></span></div></div></li><li class="ev"><time>18:00</time><div><span class="eb2">이동</span></div></li><li class="cm"><div class="cmw"><time>18:40</time><div><span class="cb"><img src="assets/brand/icon-leisure.svg" alt=""><span><b>20분</b> 근처 서점 들르기</span><em>여가 자원</em></span></div></div></li><li class="ev"><time>19:30</time><div><span class="eb2">저녁 일정</span></div></li></ol>
+    </div>
+  </div>
+</section>
+
 <section class="buy" id="buy">
   <div class="eb" id="eb"><div class="eb-in x">
-    <span><b>Early bird</b>12월 31일까지 선착순 1,000대</span>
+    <span><b>얼리버드</b>12월 31일까지 선착순 1,000대</span>
     <span>마감까지 <span class="eb-cd" id="ebCd"></span></span>
   </div></div>
   <div class="buy-g">
@@ -550,41 +609,59 @@ dialog::backdrop{background:rgba(10,10,12,.72)}
       <ul class="perks" id="perks"></ul>
       <div class="total"><span>합계</span><b id="tot"></b></div>
       <p class="saved" id="saved"></p>
-      <a class="pill ink lg buy-btn" id="buyBtn" href="buy.html"></a>
+      <a class="btn ink buy-btn" id="buyBtn" href="buy.html"></a>
       <p class="note" id="shipNote"></p>
     </div>
   </div>
-  <div class="faq x">
+  <div class="sec x faq">
     <h2>구매 전에 궁금한 것</h2>
-    <div class="faq-tabs" id="faqTabs" role="group" aria-label="질문 분류"><button type="button" data-c="buy" aria-selected="true">구매</button><button type="button" data-c="use" aria-selected="false">사용</button></div>
-    <div class="faq-l" data-c="buy">
+    <div class="faq-g">
+      <div class="faq-c"><h3>사용</h3><div class="faq-l">
+      <details name="faq-use"><summary>무엇을 보고 회복을 제안하나요?</summary><p>지금의 회복 자원 상태와 생활 패턴, 일정, 위치, 지난 회복 기록을 함께 살펴요. 서드파티 앱을 연동하면 일상 맥락 정보도 더해져요.</p></details>
+      <details name="faq-use"><summary>회복을 위해 따로 시간을 내야 하나요?</summary><p>꼭 그렇지는 않아요. COMMA는 일상의 일정과 현재 상태를 고려해 지금 실천할 수 있는 회복 활동을 제안해요. 짧은 휴식부터 여유로운 활동까지, 나의 상황에 맞는 방식으로 회복을 시작할 수 있어요.</p></details>
+      <details name="faq-use"><summary>DOT이 계속 알림을 보내나요?</summary><p>아니요. DOT은 일상을 방해하지 않도록 필요한 순간에만 회복을 안내해요. 평소에는 시계나 원하는 화면을 표시하고, 회복 상태가 궁금할 때는 언제든 직접 확인할 수 있어요.</p></details>
+      <details name="faq-use"><summary>DOT이 제 일상을 계속 지켜보나요?</summary><p>COMMA는 사용자의 일상과 상태를 이해하기 위해 필요한 정보를 수집해요. 수집된 데이터는 안전하게 처리되며, 개인의 사생활을 보호하면서 지금 나에게 맞는 회복 활동을 제안하는 데 활용돼요.</p></details>
+      </div></div>
+      <div class="faq-c"><h3>구매</h3><div class="faq-l">
       <details name="faq-buy"><summary>얼리버드는 언제까지인가요?</summary><p>12월 31일까지, 선착순 1,000대예요. 이후에는 정가로 판매해요. 출시 전 예약이고, 2027년 1월 5일부터 순차 배송돼요.</p></details>
-      <details name="faq-buy"><summary>Mount는 꼭 사야 하나요?</summary><p>아니요. Core와 Dock만으로 책상 위에서 쓸 수 있어요. 들고 다니고 싶다면 워치 스트랩, 키링, 클립 중 원하는 만큼 담으세요. 3종을 함께 담으면 더 저렴해요.</p></details>
+      <details name="faq-buy"><summary>Mount는 꼭 사야 하나요?</summary><p>아니요. DOT과 Dock만으로 책상 위에서 쓸 수 있어요. 들고 다니고 싶다면 워치 스트랩, 키링, 클립 중 원하는 만큼 담으세요. 3종을 함께 담으면 더 저렴해요.</p></details>
       <details name="faq-buy"><summary>앱 구독료가 따로 있나요?</summary><p>없어요. DOT을 구매하면 COMMA App을 추가 비용 없이 쓸 수 있어요.</p></details>
       <details name="faq-buy"><summary>써 보고 마음이 바뀌면요?</summary><p>받은 날부터 30일 안에 무료로 반품할 수 있어요. 제품 품질 보증은 1년이에요.</p></details>
+      </div></div>
     </div>
-    <div class="faq-l" data-c="use" hidden>
-      <details name="faq-use"><summary>무엇을 보고 회복을 제안하나요?</summary><p>지금의 회복 자원 상태와 생활 패턴, 일정, 위치, 지난 회복 기록을 함께 살펴요. 서드파티 앱을 연동하면 일상 맥락 정보도 더해져요.</p></details>
-      <details name="faq-use"><summary>바쁜 날에도 쓸 수 있나요?</summary><p>바쁜 일정 사이에는 짧게 실천할 수 있는 활동을, 여유가 있는 날에는 취향에 맞는 다양한 활동을 제안해요. 에너지가 낮은 날에는 지금 필요한 회복을 먼저 안내해요.</p></details>
-      <details name="faq-use"><summary>DOT이 계속 알림을 보내나요?</summary><p>평소에는 시계나 직접 설정한 화면을 보여 줘요. 회복 자원 상태와 안내는 필요할 때 작은 화면으로 확인할 수 있어요.</p></details>
-      <details name="faq-use"><summary>사진은 언제 찍히나요?</summary><p>원할 때 Core의 카메라로 직접 남겨요. 남긴 사진과 영상은 수집한 회복 자원과 함께 앱의 메모리에 저장돼요.</p></details>
-    </div>
+  </div>
+</section>
+
+<section class="sec x" id="story" aria-label="COMMA의 이야기">
+  <div class="head">
+    <h2>COMMA의 이야기를<br>더 자세히 만나 보세요.</h2>
+    <p class="lead">COMMA가 탄생하기까지의 리서치와 브랜드 필름을 볼 수 있어요.</p>
+  </div>
+  <div class="story-g">
+    <button type="button" data-film="assets/media/brandfilm.mp4" aria-label="브랜드 필름 재생, 1분 3초">
+      <span class="m" style="display:block"><img src="assets/v6/film-poster.webp" alt="" loading="lazy"><i class="play"></i></span>
+      <span class="cap"><b>브랜드 필름</b><span>바쁜 하루 속 작은 쉼표. 1분 3초, 소리와 함께 보면 더 좋아요.</span></span>
+    </button>
+    <a href="research.html" target="_blank" rel="noopener">
+      <span class="m rmap" style="display:grid" aria-hidden="true"><span class="rl"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rt"><em>문헌 조사</em><em>경쟁사 분석</em><em>유저 보이스</em><em>설문</em><em>심층 인터뷰</em><em>교차 분석</em></span></span>
+      <span class="cap"><b>리서치 ↗</b><span>우리는 일상에서 어떻게 쉬고, 무엇을 통해 회복하고 있을까요? 문헌 조사부터 심층 인터뷰까지, 여섯 단계로 살펴봤어요.</span></span>
+    </a>
   </div>
 </section>
 
 <section class="end" aria-label="마무리">
   <div class="end-top x">
     <h2>오늘의 쉼표,<br>지금 찍어 볼까요?</h2>
-    <div class="end-cta"><p id="endEb"></p><a class="pill ink lg" href="#buy">구매하기</a></div>
+    <div class="end-cta"><p id="endEb"></p><a class="btn ink" href="#buy">구매하기</a></div>
   </div>
-  <img class="giant" src="assets/brand/logo-h.svg" alt="COMMA">
+  <div class="endv"><video data-auto src="assets/v6/ending.mp4" poster="assets/v6/ending.webp" muted loop playsinline preload="none" aria-label="DOT이 Dock과 Mount, 일상 속 여러 장면을 지나 COMMA 로고로 끝나는 영상"></video></div>
 </section>
 
 </main>
 
 <footer>
   <div class="row x">
-    <span><b>COMMA</b> · A SMALL BREAK FOR YOUR EVERYDAY FLOW</span>
+    <span><b>COMMA</b> · A small break for your everyday flow</span>
     <span>Team <b>이호진 · 전지민 · 최혜윤</b> · 고려대학교 제품시스템디자인 졸업 프로젝트</span>
     <span><a href="research.html" target="_blank" rel="noopener">Research</a> · © 2026 COMMA</span>
   </div>
@@ -600,20 +677,6 @@ dialog::backdrop{background:rgba(10,10,12,.72)}
 (function(){
 /* ─── 내용은 여기서 고칩니다 (가격·컬러·Mount는 assets/shop.js) ─── */
 
-const DAY=[
-  ['assets/v3film/day-0700.webp','오늘도 알람 소리로 하루를 시작해요.','아침 7시 알람'],
-  ['assets/v3film/day-commute.webp','학업과 업무, 반복되는 일정으로 가득한 하루.','출근길 인파'],
-  ['assets/v3film/day-desk.webp','해야 할 일은 잘 챙기면서, 내 상태는 자꾸 뒤로 미루게 돼요.','사무실 책상 앞'],
-  ['assets/v3film/day-tired.webp','쉬어야 한다는 건 아는데, 뭘 해야 쉬어지는지 막막한 오후.','턱을 괸 오후'],
-  ['assets/v3film/day-river.webp','그럴 때 COMMA가 먼저 말을 걸어요. 지금의 나에게 맞는 아주 작은 쉼으로.','강변을 걷는 잠깐의 쉼']
-];
-const WHO=[
-  {n:'대학생',pain:'수업과 팀플, 공모전까지. 쉴 틈 없이 이어지는 하루예요.',after:'평소 바쁘게 지나치던 길을 천천히 걷다가, 우연히 만난 다람쥐를 Core로 찍어 남겨요.',use:['time','place','log'],rec:'캠퍼스의 산책길',why:'다음 일정까지 남은 시간과 지금 있는 곳, 지난 회복 기록을 보고 골랐어요.',scr:'assets/v3/pui-resource-prompt-body.webp'},
-  {n:'팀 리더',pain:'팀원과 여러 프로젝트를 챙기느라, 내 상태는 늘 뒤로 밀려요.',after:'잠시 업무에서 벗어나 좋아하던 사진집을 펼치고, 책장 사이로 스미는 햇살을 Core로 남겨요.',use:['time','log'],rec:'근처 서점 들르기',why:'전에 좋았던 회복 경험과 남은 시간을 보고 골랐어요.',scr:'assets/v3/pui-resource-prompt-leisure.webp'},
-  {n:'재택근무자',pain:'출퇴근 없이 책상 앞에서 보내는 하루. 일과 휴식의 경계가 자꾸 흐려져요.',after:'회의 사이에 집 근처 베이커리에 들러 간식을 사고, 바깥에서 먹으며 잠깐 쉬어요.',use:['state','time'],rec:'베이커리 간식, 밖에서 먹기',why:'다음 회의까지 남은 30분과 부족한 신체 자원을 보고 골랐어요.',scr:'assets/v3/pui-resource-prompt-body.webp'},
-  {n:'취업준비생',pain:'지원과 평가가 반복될수록, 결과에 따라 마음이 크게 흔들려요.',after:'불합격 메일을 받은 날, 좋아하는 음악을 틀고 10분만 나갈 준비를 해요.',use:['state'],rec:'음악 들으며 10분 외출 준비',why:'불합격 메일 이후 정서 자원이 부족해진 상태를 알아차리고 골랐어요.',scr:'assets/v3/pui-resource-prompt-mind.webp'},
-  {n:'고등학생',pain:'학교와 독서실 일정이 이어져, 쉬어야 할 순간을 놓치기 쉬워요.',after:'독서실 가기 전 문구점에 들러 마음에 드는 스티커를 고르고, 다이어리에 붙이며 하루를 마쳐요.',use:['time','place','log'],rec:'독서실 가는 길, 문구점 들르기',why:'오후 일정 사이 남은 시간과 지금 있는 곳, 평소 즐겨 한 활동을 보고 골랐어요.',scr:'assets/v3/pui-resource-prompt-leisure.webp'}
-];
 /* 회복 자원에 부여된 색은 없다 */
 const RES=[
   {k:'body',ko:'신체 자원',d:'몸을 움직이고 쉬며 일상을 이어갈 여유',ex:'캠퍼스의 산책길을',scr:'assets/v3/pui-resource-prompt-body.webp'},
@@ -621,153 +684,119 @@ const RES=[
   {k:'leisure',ko:'여가 자원',d:'내가 고른 취향과 즐거움을 누리는 여유',ex:'근처 서점 들르기를',scr:'assets/v3/pui-resource-prompt-leisure.webp'},
   {k:'relation',ko:'관계 자원',d:'사람과 연결되며 얻는 지지와 소속감',ex:'친구와 밸런스 게임 하기를',scr:'assets/v3/pui-resource-prompt-relation.webp'}
 ];
-const LINEUP=[['purple',73.23,'536/952'],['blue',85.38,'598/1110'],['mint',100,'723/1300'],['lime',75.15,'559/977']];
-const STEPS=[
-  ['알아차리기','일상과 상태를 살피고 지금 필요한 회복 자원을 확인해요.','assets/v3/dot-purple-gauge-screen.webp',''],
-  ['발견하고 실천하기','지금 상황에 맞는 회복 활동을 골라 실천해요.','assets/v3/app-recover-recommend.webp','ct'],
-  ['기록하기','활동과 사진·영상, 모은 회복 자원을 남겨요.','assets/v3/dot-trio-gallery-screen.webp',''],
-  ['다시 발견하기','지난 기록을 바탕으로 나에게 맞는 회복을 다시 찾아요. 쌓인 기록은 다음 제안에도 반영돼요.','assets/v3/app-memory-map.webp','ct']
-];
-const PUI=[
-  ['assets/v3/pui-clock-idle.webp','평소에는 시계를 보여 줘요.'],
-  ['assets/v3/pui-clock-pastel.webp','내가 설정한 화면으로 바꿀 수도 있어요.'],
-  ['assets/v3/pui-resource-gauge.webp','네 가지 회복 자원이 얼마나 남았는지 한눈에 봐요.'],
-  ['assets/v3/pui-resource-now-mind.webp','필요할 때 지금 채워야 할 회복 자원을 알려 줘요.'],
-  ['assets/v3/pui-resource-prompt-leisure.webp','회복 활동을 하며 여가 자원을 모아요.'],
-  ['assets/v3/pui-menu.webp','카메라, 갤러리, 회복 탐색으로 바로 들어가요.'],
-  ['assets/v3/pui-camera-capture.webp','Core의 카메라로 회복의 순간을 남겨요.'],
-  ['assets/v3/pui-recovery-complete.webp','‘친구와 피크닉 가기’를 회복 기록으로 저장해요.'],
-  ['assets/v3/pui-resource-select.webp','이번 활동으로 어떤 자원을 모았는지 골라요.'],
-  ['assets/v3/pui-app-handoff.webp','더 자세한 안내는 COMMA 앱으로 이어 받아요.']
-];
-const USE=['평소에는 책상 위 Dock에 두고 일상을 함께해요.','나갈 때는 Core를 Dock에서 분리해요.','Mount에 끼워 손목이나 가방에 달고 나가요.'];
-const APP=[
-  ['assets/v3/app-home-status.webp','Home','내 상태에 맞춰 달라지는 홈','회복 자원 잔량과 일정, 시간, 위치에 맞춰 홈 화면의 정보가 달라져요. 에너지가 낮은 날에는 지금 필요한 회복을 먼저 안내하고, 여유가 있는 날에는 다양한 활동을 둘러볼 수 있어요.'],
-  ['assets/v3/app-recover-recommend.webp','Recover','나에게 맞춰진 오늘의 회복','지금의 상태와 지난 기록을 바탕으로 회복 활동을 추천해요. 직접 둘러보거나, 네 가지 회복 자원을 조합해 나만의 회복 활동을 만들 수도 있어요.'],
-  ['assets/v3/app-memory-map.webp','Memory','쌓여가는 나만의 회복 기록','실천한 회복 활동이 사진·영상, 모은 회복 자원과 함께 쌓여요. 회복자원 맵에서는 장소별 기록을 둘러보며 익숙한 곳에서도 새로운 회복을 발견해요.'],
-  ['assets/v3/app-schedule-calendar.webp','Schedule','일상 사이에 더해지는 회복','일정과 남은 시간을 보고 회복을 계획하게 도와줘요. 대화 속 일정을 파악해 등록을 제안하고, 일정 사이에 쉼을 위한 시간을 마련해요.'],
-  ['assets/v3/app-community-feed.webp','Community','함께 나누는 회복의 경험','친구의 회복 기록을 나눠 보고, 채팅으로 회복 활동을 제안하고, 챌린지로 새로운 경험을 함께 만들어요.']
+const APP=[ /* [영상, 이름, 제목, 설명] 포스터는 같은 이름 .webp — 온라인 전시 최종본 */
+  ['assets/v6/app-home.mp4','Adaptive Home','오늘의 나에게 맞춰지는 회복','회복 자원 잔량과 일정, 시간, 위치 같은 생활 맥락을 함께 살펴, 홈 화면에 보여 주는 정보의 양과 구성을 바꿔요. 에너지가 낮은 날에는 지금 필요한 회복을 먼저 안내하고, 여유가 있는 날에는 다양한 활동을 둘러볼 수 있어요.'],
+  ['assets/v6/app-recovery.mp4','Recovery & Memory','나에게 맞는 회복을 발견하고 기록하다','지금의 상태와 지난 기록을 바탕으로 회복 활동을 추천하고, 회복 자원을 조합해 직접 만들 수도 있어요. 실천한 활동은 메모리에 쌓여, 회복활동 아카이브에서 돌아보고 회복자원 맵에서 장소별 기록을 둘러볼 수 있어요.'],
+  ['assets/v6/app-together.mp4','Schedule & Community','일상 속 회복의 시간을, 함께하는 회복으로','일정과 남은 여유 시간을 보고 회복 활동을 계획하게 도와요. 친구와 회복 기록을 나누고, 채팅으로 회복 활동을 제안하고, 챌린지로 새로운 경험을 함께 만들어요. 필요할 때는 AI 챗봇에게 고민을 털어놓을 수도 있어요.']
 ];
 const SHOP=window.SHOP, COLORS=SHOP.colors, MOUNTS=SHOP.mounts;
 
 /* ─── 동작 ─── */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function swap(el,fn){ el.classList.add('out'); clearTimeout(el._t); el._t=setTimeout(()=>{fn();el.classList.remove('out');},RM?0:240); }
-function seg(root,labels,on){
-  if(labels) root.insertAdjacentHTML('beforeend',labels.map(l=>`<button>${l}</button>`).join(''));
-  const th=$('.th',root), bs=$$('button',root);
-  function pick(i,user){ bs.forEach((b,j)=>{b.classList.toggle('cur',j===i);b.setAttribute('aria-pressed',j===i);}); fix(); if(user) bs[i].scrollIntoView({inline:'nearest',block:'nearest'}); on&&on(i); root._i=i; }
-  function fix(){ const b=bs[root._i??0]; const c=$('.cur',root)||b; th.style.width=c.offsetWidth+'px'; th.style.transform=`translateX(${c.offsetLeft}px)`; }
-  bs.forEach((b,i)=>b.addEventListener('click',()=>pick(i,true)));
-  addEventListener('resize',fix); addEventListener('load',fix);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fix);
-  pick(0);
-}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-/* 머리글: 스크롤 진행선, 현재 탭, 모바일 메뉴 */
-const nav=$('#nav'), bar=$('#bar'), tabs=$$('.links a[href^="#"]'), secs=tabs.map(a=>$(a.getAttribute('href')));
+/* 머리글: 현재 탭, 어두운 화면 위에서는 흰 글자, 모바일 메뉴 */
+const heroEl=$('#top'), nav=$('#nav'), tabs=$$('.links a[href^="#"]'), secs=tabs.map(a=>$(a.getAttribute('href')));
 const sheet=$('#sheet'), burger=$('#burger');
 function sheetOpen(on){ sheet.hidden=!on; burger.setAttribute('aria-expanded',on); document.body.style.overflow=on?'hidden':''; }
 burger.addEventListener('click',()=>sheetOpen(true));
 $('#sheetClose').addEventListener('click',()=>sheetOpen(false));
 $$('a',sheet).forEach(a=>a.addEventListener('click',()=>sheetOpen(false)));
 
-/* 히어로 DOT 네 대 */
-const lu=$('#lineup');
-lu.innerHTML=LINEUP.map(([id,h,ar])=>`<a href="#buy" data-color="${id}" aria-label="${COLORS.find(c=>c.id===id).n} DOT 고르기" style="height:${h}%;aspect-ratio:${ar}"><img src="assets/img/dot-${id}.webp" alt=""></a>`).join('');
-
-/* 하루: 스크롤하면 사진과 문장이 넘어간다 */
-const day=$('#day'), dph=$('#dayPh'), dpr=$('#dayProg'), dcap=$('#dayCap');
-dph.innerHTML=DAY.map((d,i)=>`<img src="${d[0]}" alt="${d[2]}" class="${i?'':'on'}" loading="${i<2?'eager':'lazy'}">`).join('');
-dpr.innerHTML=DAY.map(()=>'<i></i>').join('');
-day.style.height=`calc(100svh + ${DAY.length*62}vh)`;
-let dk=-1;
-function dayStep(k){ if(k===dk) return; const first=dk<0; dk=k; $$('img',dph).forEach((im,j)=>im.classList.toggle('on',j===k)); $$('i',dpr).forEach((x,j)=>x.classList.toggle('f',j<=k));
-  dcap.classList.add('out'); clearTimeout(dcap._t); dcap._t=setTimeout(()=>{dcap.textContent=DAY[k][1];dcap.classList.remove('out');},first||RM?0:200); }
-dayStep(0);
+/* 공감: 고정된 영상 위로 문장이 차례로 */
+const emp=$('#emp'), empL=$$('.ln',emp);
+/* 브랜드 문장: 낱말로 나눠, 읽는 위치만큼 진하게 */
+const stmt=$('#stmt');
+stmt.innerHTML=stmt.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+const words=$$('.w',stmt);
 
 function onScroll(){
-  const y=scrollY, H=document.documentElement.scrollHeight-innerHeight;
-  nav.classList.toggle('solid',y>24);
-  bar.style.transform=`scaleX(${H>0?y/H:0})`;
-  let cur=-1; secs.forEach((s,i)=>{ if(s&&s.getBoundingClientRect().top<=innerHeight*.35) cur=i; });
+  const y=scrollY, vh=innerHeight;
+  nav.classList.toggle('past',y>heroEl.offsetHeight*.6);
+  const er=emp.getBoundingClientRect(), onDark=er.top<=0&&er.bottom>vh*.1;
+  nav.classList.toggle('dark',onDark); nav.classList.toggle('solid',y>24&&!onDark);
+  let cur=-1; secs.forEach((s,i)=>{ if(s&&s.getBoundingClientRect().top<=vh*.35) cur=i; });
   tabs.forEach((a,i)=>a.classList.toggle('on',i===cur));
-  const r=day.getBoundingClientRect(), span=r.height-innerHeight;
-  if(span>0) dayStep(Math.max(0,Math.min(DAY.length-1,Math.floor(-r.top/span*DAY.length))));
+  const ep=clamp(-er.top/(er.height-vh),0,1);
+  [.04,.26,.5].forEach((t,i)=>empL[i].classList.toggle('on',RM||ep>t||er.top<-er.height));
+  const sr=stmt.getBoundingClientRect(), sp=clamp((vh*.82-sr.top)/(sr.height+vh*.22),0,1), n=Math.round(sp*words.length);
+  words.forEach((w,i)=>w.classList.toggle('on',RM||i<n));
 }
 let tick=false;
-addEventListener('scroll',()=>{ if(tick) return; tick=true; requestAnimationFrame(()=>{tick=false;onScroll();}); },{passive:true});
-addEventListener('resize',onScroll); onScroll();
-
-/* 나의 하루 */
-const whoL=$('#whoL'), rec=$('#rec'), inp=$$('#inp li');
-function whoRender(i){ const w=WHO[i];
-  $('#whoPain').textContent=w.pain; $('#whoAfter').textContent=w.after;
-  rec.innerHTML=`<small>오늘의 제안</small><b>${w.rec}</b><p>${w.why}</p><span class="scr"><img src="${w.scr}" alt=""></span>`;
-}
-let whoFirst=true;
-seg($('#segWho'),WHO.map(w=>w.n),i=>{ const w=WHO[i]; inp.forEach(li=>li.classList.toggle('on',w.use.includes(li.dataset.k)));
-  if(whoFirst){whoFirst=false;whoRender(i);return;} whoL.classList.add('out'); swap(rec,()=>{whoRender(i);whoL.classList.remove('out');}); });
+addEventListener('scroll',()=>{ if(tick) return; tick=true; requestAnimationFrame(()=>{tick=false;onScroll();useScroll();}); },{passive:true});
+addEventListener('resize',()=>{onScroll();useThumb();useScroll();});
 
 /* 네 가지 회복 자원 */
-const rb=$('#resBtn'), ro=$('#resOut'), rs=$('#resScr');
-rb.innerHTML=RES.map((r,i)=>`<button data-r="${i}"><img src="assets/brand/icon-${r.k}.svg" alt="">${r.ko}</button>`).join('');
+const rl=$('#resL'), rx=$('#resEx'), rs=$('#resScr');
+rl.innerHTML=RES.map((r,i)=>`<button type="button" role="radio" aria-checked="false" data-r="${i}"><img src="assets/brand/icon-${r.k}.svg" alt=""><b>${r.ko}</b><span><em>${r.d}</em></span></button>`).join('');
 rs.innerHTML=RES.map(r=>`<img src="${r.scr}" alt="" loading="lazy">`).join('');
 let ri=-1;
-function resPick(i){ if(i===ri) return; const first=ri<0; ri=i; const r=RES[i];
-  $$('button',rb).forEach((b,j)=>b.classList.toggle('cur',j===i)); $$('img',rs).forEach((m,j)=>m.classList.toggle('on',j===i));
-  const fill=()=>{ro.innerHTML=`<p>${r.d}</p><p class="ex">이럴 때 COMMA는 <b>${r.ex}</b> 건네요.</p><a class="pill ink" href="#buy">나의 DOT 고르기</a>`;};
-  first||RM?fill():swap(ro,fill);
-}
-rb.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) resPick(+b.dataset.r);});
+function resPick(i){ if(i===ri) return; ri=i;
+  $$('button',rl).forEach((b,j)=>{ b.classList.toggle('cur',j===i); b.setAttribute('aria-checked',j===i); });
+  $$('img',rs).forEach((m,j)=>m.classList.toggle('on',j===i));
+  rx.innerHTML=`이럴 때 COMMA는 <b>${RES[i].ex}</b> 건네요.`; }
+rl.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) resPick(+b.dataset.r);});
 resPick(0);
 
-/* 네 걸음 */
-const jph=$('#jph'), jt=$('#jt'), jds=$$('.jd');
-jph.innerHTML=STEPS.map(s=>`<img class="${s[3]}" src="${s[2]}" alt="${s[0]}" loading="lazy">`).join('');
-function step(i,first){ jds.forEach(d=>d.classList.toggle('cur',+d.dataset.j===i)); $$('img',jph).forEach((m,j)=>m.classList.toggle('on',j===i));
-  const t=()=>{jt.innerHTML=`<h3>${STEPS[i][0]}</h3><p>${STEPS[i][1]}</p>`;}; first?t():swap(jt,t); }
-jds.forEach(d=>d.addEventListener('click',()=>step(+d.dataset.j))); step(0,true);
-
-/* 제품 영상: 보일 때만 소리 없이 재생 */
+/* 제품 필름: 보일 때만 소리 없이 재생 */
 const pf=$('#pfilm');
-new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) pf.play().catch(()=>{}); else pf.pause(); }),{threshold:.35}).observe(pf);
+new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!RM&&!holding) pf.play().catch(()=>{}); else pf.pause(); }),{threshold:.35}).observe(pf);
 
-/* 영상 창 */
+/* 영상 창: 열려 있는 동안 화면 속 영상은 멈춘다 */
+let holding=false;
+function vidHold(on){ holding=on; if(on){ $$('main video').forEach(v=>v.pause()); }
+  else { seen.forEach(v=>vidPlay(v)); if(appIn&&!RM&&ai>=0) avs[ai].play().catch(()=>{}); if(useIn) usePlay(); } }
 const player=$('#player'), pv=$('video',player);
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-film]'); if(!b) return; pv.src=b.dataset.film; player.showModal(); pv.muted=false; pv.currentTime=0; pv.play().catch(()=>{}); pf.pause(); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-film]'); if(!b) return; pv.src=b.dataset.film; player.showModal(); pv.muted=false; pv.currentTime=0; pv.play().catch(()=>{}); vidHold(true); });
 function closePlayer(){ pv.pause(); pv.removeAttribute('src'); pv.load(); if(player.open) player.close(); }
+player.addEventListener('close',()=>vidHold(false));
 $('#playerX').addEventListener('click',closePlayer); player.addEventListener('cancel',()=>{pv.pause();}); pv.addEventListener('ended',closePlayer);
 
-/* Core 화면 */
-const scr=$('#coreScr'), now=$('#coreNow'), cd=$('#coreDots');
-scr.innerHTML=PUI.map(p=>`<img src="${p[0]}" alt="" loading="lazy">`).join(''); cd.innerHTML=PUI.map(()=>'<i></i>').join('');
-let ci=-1;
-function core(i){ const first=ci<0; ci=(i+PUI.length)%PUI.length; $$('img',scr).forEach((m,j)=>m.classList.toggle('on',j===ci)); $$('i',cd).forEach((d,j)=>d.classList.toggle('cur',j===ci));
-  const t=()=>{now.textContent=PUI[ci][1];}; first?t():swap(now,t); }
-$('#coreBz').addEventListener('click',()=>core(ci+1)); $('#coreN').addEventListener('click',()=>core(ci+1)); $('#coreP').addEventListener('click',()=>core(ci-1)); core(0);
+/* Stay · Detach · Carry: 내리는 만큼 장면이 넘어가고, 버튼을 누르면 그 장면 자리로 내려간다 */
+const usex=$('#usex'), useSeg=$('#segUse'), useBs=$$('button',useSeg), useTh=$('.th',useSeg), useV=$$('#usePh video'), useP=$$('#parts li');
+let ui=-1, useIn=false;
+function useThumb(){ const b=useBs[Math.max(0,ui)]; useTh.style.width=b.offsetWidth+'px'; useTh.style.transform=`translateX(${b.offsetLeft-4}px)`; }
+function usePlay(){ useV.forEach((v,j)=>{ if(j===ui&&useIn&&!RM&&!holding) v.play().catch(()=>{}); else v.pause(); }); }
+function useSet(i){ if(i===ui) return; ui=i;
+  useBs.forEach((b,j)=>{ b.classList.toggle('cur',j===i); b.setAttribute('aria-pressed',j===i); });
+  useV.forEach((v,j)=>v.classList.toggle('on',j===i)); useP.forEach((p,j)=>p.classList.toggle('cur',j===i));
+  useThumb(); usePlay(); }
+const useSpan=()=>usex.offsetHeight-(innerHeight-nav.offsetHeight);
+function useScroll(){ const top=nav.offsetHeight-usex.getBoundingClientRect().top, sp=useSpan();
+  if(sp>0) useSet(clamp(Math.floor(top/sp*3),0,2)); }
+useBs.forEach((b,i)=>b.addEventListener('click',()=>{ const sp=useSpan();
+  scrollTo({top:usex.getBoundingClientRect().top+scrollY-nav.offsetHeight+sp*(i+.5)/3,behavior:RM?'auto':'smooth'}); }));
+new IntersectionObserver(es=>es.forEach(e=>{ useIn=e.isIntersecting; usePlay(); }),{threshold:0}).observe($('#usePh'));
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(useThumb);
 
-/* Stay · Detach · Carry */
-const useIm=$$('#usePh img'), useCap=$('#useCap'); let useFirst=true;
-seg($('#segUse'),null,i=>{ useIm.forEach((m,j)=>m.classList.toggle('on',j===i)); const t=()=>{useCap.textContent=USE[i];}; if(useFirst){useFirst=false;t();}else swap(useCap,t); });
-
-/* 앱 */
-const ph=$('#phScr'), tb=$('#tabs'), ad=$('#appDesc');
-ph.innerHTML=APP.map(a=>`<img src="${a[0]}" alt="${a[2]}" loading="lazy">`).join('');
-tb.innerHTML=APP.map(a=>`<button><b>${a[1]}</b><span>${a[2]}</span></button>`).join('');
-let ai=-1;
-function appPick(i){ const first=ai<0, prev=ai; ai=i; $$('button',tb).forEach((b,j)=>b.classList.toggle('cur',j===i));
-  $$('img',ph).forEach((m,j)=>{ m.classList.toggle('on',j===i); m.classList.toggle('out',j===prev&&!first); if(j!==i&&j!==prev) m.classList.remove('out'); });
-  const t=()=>{ad.textContent=APP[i][3];}; first?t():swap(ad,t); }
-$$('button',tb).forEach((b,i)=>b.addEventListener('click',()=>appPick(i))); appPick(0);
+/* 앱: 탭마다 전시 영상 한 편. 보고 있는 동안 진행선이 차고, 끝나면 다음 탭으로 */
+const appV=$('#appV'), tb=$('#tabs');
+appV.innerHTML=APP.map(a=>`<video src="${a[0]}" poster="${a[0].replace('.mp4','.webp')}" muted playsinline preload="none" aria-label="${a[2]}"></video>`).join('');
+tb.innerHTML=APP.map((a,i)=>`<div class="tab"><button aria-expanded="false" aria-controls="appD${i}"><b>${a[1]}</b><span>${a[2]}</span></button><div class="dd" id="appD${i}"><div><p>${a[3]}</p></div></div><i class="pg"></i></div>`).join('');
+const avs=$$('video',appV), tabEl=$$('.tab',tb);
+let ai=-1, appIn=false;
+function appPick(i){ if(i===ai) return; const prev=ai; ai=i;
+  tabEl.forEach((t,j)=>{ t.classList.toggle('cur',j===i); $('button',t).setAttribute('aria-expanded',j===i); });
+  avs.forEach((v,j)=>v.classList.toggle('on',j===i));
+  if(prev>=0){ avs[prev].pause(); tabEl[prev].style.setProperty('--p',0); }
+  const v=avs[i]; try{ v.currentTime=0; }catch(e){} tabEl[i].style.setProperty('--p',0);
+  if(appIn&&!RM&&!holding) v.play().catch(()=>{});
+}
+avs.forEach((v,i)=>{
+  v.addEventListener('timeupdate',()=>{ if(i===ai&&v.duration) tabEl[i].style.setProperty('--p',(v.currentTime/v.duration).toFixed(4)); });
+  v.addEventListener('ended',()=>{ if(i===ai) appPick((i+1)%APP.length); });
+});
+$$('.tab>button',tb).forEach((b,i)=>b.addEventListener('click',()=>appPick(i)));
+appPick(0);
+new IntersectionObserver(es=>es.forEach(e=>{ appIn=e.isIntersecting; const v=avs[ai]; if(appIn&&!RM&&!holding) v.play().catch(()=>{}); else v.pause(); }),{threshold:.35}).observe(appV);
 
 /* 구매 구성 */
 const stage=$('#stage'), cs=$('#colors'), ms=$('#mounts'), mAll=$('#mAll'); let color='mint'; const picked=new Set();
 const won=SHOP.won;
 stage.innerHTML=COLORS.map(c=>`<img src="${c.img}" alt="${c.n} DOT" loading="lazy">`).join('');
 cs.innerHTML=COLORS.map(c=>`<button data-c="${c.id}" style="background:${c.hex}" aria-label="${c.n} DOT"></button>`).join('');
-function renderBuy(){ const c=COLORS.find(x=>x.id===color), e=SHOP.isEarly(), k=e?'early':'list', n=picked.size, q=SHOP.quote(n);
+function renderBuy(){ const c=COLORS.find(x=>x.id===color), e=SHOP.isEarly(), n=picked.size, q=SHOP.quote(n);
   stage.style.background=c.tint; $$('img',stage).forEach((m,j)=>m.classList.toggle('on',COLORS[j].id===color));
   $$('button',cs).forEach(b=>b.classList.toggle('cur',b.dataset.c===color)); $('#cname').textContent=c.n;
   $$('button',ms).forEach(b=>b.classList.toggle('cur',picked.has(b.dataset.m)));
@@ -782,12 +811,10 @@ ms.innerHTML=MOUNTS.map(m=>`<button data-m="${m.id}" aria-label="${m.n} Mount �
   $('#prNow').textContent=won(d);
   $('#prList').textContent=e?won(SHOP.dot.list):'';
   $('#prOff').textContent=e?`얼리버드 ${Math.round((1-SHOP.dot.early/SHOP.dot.list)*100)}% 할인`:''; $('#prOff').hidden=!e;
-  $('#pDay').textContent=`Core · Dock · COMMA App 포함. 1년으로 나누면 하루 약 ${(Math.round(d/365/10)*10).toLocaleString('ko-KR')}원이에요.`;
+  $('#pDay').textContent=`DOT · Dock · COMMA App 포함. 1년으로 나누면 하루 약 ${(Math.round(d/365/10)*10).toLocaleString('ko-KR')}원이에요.`;
   mAll.innerHTML=`Mount 3종 모두 담기<span>${e?`<s>${won(SHOP.mountSet.list)}</s>`:''}${won(SHOP.mountSet[k])}</span>`;
-  $('#perks').innerHTML=(e?[`DOT 정가에서 ${won(SHOP.dot.list-SHOP.dot.early)} 할인`,`Mount 3종을 함께 담으면 ${won(SHOP.mountSet.list-SHOP.mountSet.early)} 할인`]:[]).concat(['무료 배송',`${SHOP.returnDays}일 안에 마음이 바뀌면 무료 반품`,'앱 구독료 없음']).map(t=>`<li>${t}</li>`).join('');
+  $('#perks').innerHTML=(e?[`DOT 정가에서 ${won(SHOP.dot.list-SHOP.dot.early)} 할인`,`Mount 3종을 함께 담으면 ${won(SHOP.mountSet.list-SHOP.mountSet.early)} 할인`]:[]).concat(['무료 배송',`${SHOP.returnDays}일 안에 마음이 바뀌면 무료 반품`]).map(t=>`<li>${t}</li>`).join('');
   $('#shipNote').textContent=SHOP.shipping;
-  const line=`<b>얼리버드 ${won(SHOP.dot.early)}</b><s>${won(SHOP.dot.list)}</s>`;
-  $('#heroEb').innerHTML=e?line:`<b>${won(SHOP.dot.list)}</b>`;
   $('#endEb').textContent=e?`얼리버드 ${won(SHOP.dot.early)}, 12월 31일까지`:won(SHOP.dot.list);
   const eb=$('#eb'); if(!e){eb.hidden=true;return;}
   const tickCd=()=>{$('#ebCd').textContent=SHOP.left();}; tickCd(); setInterval(tickCd,1000);
@@ -795,16 +822,24 @@ ms.innerHTML=MOUNTS.map(m=>`<button data-m="${m.id}" aria-label="${m.n} Mount �
 cs.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){color=b.dataset.c;renderBuy();}});
 ms.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; const id=b.dataset.m; picked.has(id)?picked.delete(id):picked.add(id); renderBuy();});
 mAll.addEventListener('click',()=>{ if(picked.size===MOUNTS.length) picked.clear(); else MOUNTS.forEach(m=>picked.add(m.id)); renderBuy(); });
-document.addEventListener('click',e=>{const a=e.target.closest('[data-color]'); if(a){color=a.dataset.color;renderBuy();}});
 renderBuy();
 
-/* 자주 묻는 질문 분류 */
-const ft=$$('#faqTabs button'), fl=$$('.faq-l');
-ft.forEach(t=>t.addEventListener('click',()=>{ ft.forEach(x=>x.setAttribute('aria-selected',x===t)); fl.forEach(l=>{l.hidden=l.dataset.c!==t.dataset.c;}); }));
+/* 영상: 보일 때만 소리 없이 재생. 움직임 줄이기를 켠 사람에게는 멈춘 장면만 */
+const autoV=$$('video[data-auto]'), seen=new Set();
+function vidPlay(v){ if(RM||holding) return; if(v.dataset.once!==undefined&&v.ended) return; v.play().catch(()=>{}); }
+const vio=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ seen.add(v); vidPlay(v); } else { seen.delete(v); v.pause(); } }),{threshold:.3});
+autoV.forEach(v=>vio.observe(v));
+if(RM) autoV.filter(v=>v.dataset.once!==undefined).forEach(v=>{ v.preload='auto'; v.addEventListener('loadedmetadata',()=>{ v.currentTime=Math.max(0,v.duration-.05); },{once:true}); });
 
-/* 사진이 처음 보일 때 살짝 자리를 잡는다 */
-const rvo=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rvo.unobserve(e.target);} }),{threshold:.2});
+/* 쉼표: 일정 카드가 화면에 들어오면 한 번 */
+const calEl=$('#cal'), hookEl=$('.hook');
+new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ calEl.classList.add('in'); hookEl.classList.add('in'); o.disconnect(); } }),{threshold:.45}).observe(calEl);
+
+/* 미디어가 처음 보일 때 살짝 자리를 잡는다 */
+const rvo=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rvo.unobserve(e.target);} }),{threshold:.12});
 $$('.rv').forEach(el=>rvo.observe(el));
+
+useSet(0); onScroll(); useScroll();
 })();
 </script>
 </body>

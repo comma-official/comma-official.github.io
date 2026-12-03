@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <title>주문 · COMMA</title>
@@ -77,7 +76,7 @@ input[readonly]{cursor:default;outline:none;user-select:none;-webkit-user-select
 .chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink);flex:none}
 .sum{position:sticky;top:84px}
 .ebb{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px;margin-bottom:12px;font-size:14.5px;font-weight:600}
-.ebb b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;color:var(--sky);margin-right:6px}
+.ebb b{font-weight:700;color:var(--sky);margin-right:10px}
 .ebb span:last-child{font-family:var(--display);font-variant-numeric:tabular-nums}
 .line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15.5px}
 .line span:last-child{font-family:var(--display);font-weight:500}
@@ -182,7 +181,7 @@ input[readonly]{cursor:default;outline:none;user-select:none;-webkit-user-select
     </div>
 
     <aside class="sum">
-      <div class="ebb" id="ebb"><span><b>Early bird</b>12월 31일까지</span><span id="cd"></span></div>
+      <div class="ebb" id="ebb"><span><b>얼리버드</b>12월 31일까지</span><span id="cd"></span></div>
       <section class="card">
         <h2>결제 금액</h2>
         <div id="lines"></div>
@@ -222,7 +221,7 @@ let qty=1;
 
 function render(){
   const e=S.isEarly(), k=e?'early':'list', q=S.quote(picked.length,qty), all=picked.length===S.mounts.length;
-  const itemsHtml=[`<li class="item"><div class="th"><img src="${color.img}" alt=""></div><div><b>DOT ${color.n}</b><span>Core · Dock · COMMA App</span><br><span class="qty"><button type="button" id="qm" aria-label="수량 줄이기">−</button><output id="qn">${qty}</output><button type="button" id="qp" aria-label="수량 늘리기">+</button></span></div><div class="p">${e?`<s>${won(S.dot.list*qty)}</s>`:''}${won(S.dot[k]*qty)}</div></li>`];
+  const itemsHtml=[`<li class="item"><div class="th"><img src="${color.img}" alt=""></div><div><b>DOT ${color.n}</b><span>DOT · Dock · COMMA App</span><br><span class="qty"><button type="button" id="qm" aria-label="수량 줄이기">−</button><output id="qn">${qty}</output><button type="button" id="qp" aria-label="수량 늘리기">+</button></span></div><div class="p">${e?`<s>${won(S.dot.list*qty)}</s>`:''}${won(S.dot[k]*qty)}</div></li>`];
   if(all) itemsHtml.push(`<li class="item"><div class="th"><img src="${S.mounts[1].img}" alt=""></div><div><b>Mount 3종 세트</b><span>워치 스트랩 · 키링 · 클립</span></div><div class="p">${e?`<s>${won(S.mountSet.list*qty)}</s>`:''}${won(S.mountSet[k]*qty)}</div></li>`);
   else picked.forEach(m=>itemsHtml.push(`<li class="item"><div class="th"><img src="${m.img}" alt=""></div><div><b>Mount ${m.n}</b><span>${m.s}</span></div><div class="p">${e?`<s>${won(S.mount.list*qty)}</s>`:''}${won(S.mount[k]*qty)}</div></li>`));
   $('#items').innerHTML=itemsHtml.join('');
@@ -246,7 +245,7 @@ const e=S.isEarly();
 $('#ebb').hidden=!e;
 if(e){ const t=()=>{$('#cd').textContent='마감까지 '+S.left();}; t(); setInterval(t,1000); }
 $('#a2t').textContent=`${S.shipping}된다는 걸 확인했어요`;
-$('#small').innerHTML=[S.shipping,`받은 날부터 ${S.returnDays}일 안에 무료 반품`,'품질 보증 1년','앱 구독료 없음'].map(t=>`<li>${t}</li>`).join('');
+$('#small').innerHTML=[S.shipping,`받은 날부터 ${S.returnDays}일 안에 무료 반품`,'품질 보증 1년'].map(t=>`<li>${t}</li>`).join('');
 
 /* 결제 수단 */
 const panel={card:'#pCard',easy:'#pEasy',bank:'#pBank'};
