@@ -174,8 +174,6 @@ h3{font-size:clamp(23px,2.1vw,32px);line-height:1.34;font-weight:700;letter-spac
 .how .m{aspect-ratio:1920/1076;margin-top:clamp(44px,5vw,80px)}
 
 /* DOT */
-.pfilm{position:relative;margin-top:clamp(48px,5vw,80px);aspect-ratio:16/9;max-height:100svh;width:100%;overflow:hidden;background:#fff}
-.pfilm video{width:100%;height:100%;object-fit:cover}
 .feat{display:grid;gap:clamp(96px,11vw,168px);padding-top:var(--gap)}
 .f-wide .m{aspect-ratio:1600/686}
 .f-wide figcaption{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px clamp(32px,5vw,96px);margin-top:clamp(24px,2.6vw,36px);align-items:start}
@@ -310,8 +308,6 @@ h3{font-size:clamp(23px,2.1vw,32px);line-height:1.34;font-weight:700;letter-spac
 .story-g .m{aspect-ratio:16/9}
 .story-g .m img{transition:transform 1.2s var(--out)}
 .story-g>*:hover .m img{transform:scale(1.03)}
-.play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--ink)}
-.play::before{content:"";position:absolute;left:29px;top:24px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
 .rmap{display:grid;align-content:center;gap:16px;background:var(--stone);padding-inline:clamp(14px,5%,52px)}
 .rmap .rl,.rmap .rt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .rmap .rl{position:relative;justify-items:center}
@@ -327,6 +323,9 @@ h3{font-size:clamp(23px,2.1vw,32px);line-height:1.34;font-weight:700;letter-spac
 .story-g .cap{display:grid;gap:4px;margin-top:18px}
 .story-g .cap b{font-size:clamp(20px,1.7vw,25px);font-weight:700;letter-spacing:-.03em;line-height:1.38}
 .story-g .cap span{color:var(--ink-2);font-size:16px;line-height:1.6}
+.story-g.one{grid-template-columns:minmax(0,1fr)}
+.story-g.one>a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.story-g.one .cap{margin-top:0}
 
 /* 마무리: 전시 엔딩 영상(QR 없는 판) */
 .end{padding-top:var(--gap)}
@@ -337,14 +336,6 @@ h3{font-size:clamp(23px,2.1vw,32px);line-height:1.34;font-weight:700;letter-spac
 footer{background:var(--ink);color:rgba(255,255,255,.66);padding-block:36px calc(32px + env(safe-area-inset-bottom,0px));font-size:13.5px}
 footer .row{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
 footer b{color:#fff;font-weight:700}
-
-/* 영상 창 */
-dialog{border:0;padding:0;color:inherit}
-dialog::backdrop{background:rgba(10,10,12,.8)}
-#player{width:100vw;height:100dvh;max-width:none;max-height:none;background:#000}
-#player[open]{display:grid;place-items:center}
-#player video{width:100%;height:100%;object-fit:contain}
-#player .x-btn{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);font-size:24px;line-height:48px;text-align:center;z-index:2}
 
 @media (max-width:1080px){
   .links{gap:22px}
@@ -392,6 +383,8 @@ dialog::backdrop{background:rgba(10,10,12,.8)}
   .opt{padding:36px var(--x) 8px}
   .faq details p{padding-right:0}
   .story-g{gap:44px}
+  .story-g.one>a{grid-template-columns:minmax(0,1fr);gap:0}
+  .story-g.one .cap{margin-top:18px}
   .endv{aspect-ratio:4/3}
   footer .row{flex-direction:column}
 }
@@ -435,7 +428,6 @@ dialog::backdrop{background:rgba(10,10,12,.8)}
       <p>쉬어야 할 때를 먼저 알아차리고, 지금 할 수 있는 작은 회복을 건네는 디바이스 DOT과 COMMA App.</p>
       <div class="hero-cta">
         <a class="btn ink" href="#about">COMMA 알아보기</a>
-        <button type="button" class="tl" data-film="assets/media/brandfilm.mp4"><i><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg></i>브랜드 필름</button>
       </div>
     </div>
   </div>
@@ -505,11 +497,8 @@ dialog::backdrop{background:rgba(10,10,12,.8)}
     <h2>평소엔 시계처럼 곁에 있다가,<br>필요할 때만 말을 걸어요.</h2>
     <div>
       <p class="lead">DOT은 내 일상과 상태를 살피고, 필요한 회복 자원을 안내하고, 회복의 순간을 남기게 돕는 디바이스예요. 작은 화면이라 하던 일의 흐름을 크게 방해하지 않아요.</p>
-      <p style="margin-top:22px"><button type="button" class="tl" data-film="assets/video/dot-film.mp4"><i><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg></i>소리와 함께 보기</button></p>
     </div>
   </div>
-  <div class="pfilm"><video id="pfilm" src="assets/video/dot-film.mp4" poster="assets/v3/render/dot-film-poster.webp" muted loop playsinline preload="metadata" aria-label="DOT 제품 필름"></video></div>
-
   <div class="feat x">
     <figure class="f-wide">
       <div class="m rv"><video data-auto src="assets/v6/core.mp4" poster="assets/v6/core.webp" muted loop playsinline preload="none" aria-label="DOT 화면이 시계에서 회복 자원 안내, 회복 탐색, 앱으로 이어 받기까지 바뀌는 모습"></video></div>
@@ -635,13 +624,9 @@ dialog::backdrop{background:rgba(10,10,12,.8)}
 <section class="sec x" id="story" aria-label="COMMA의 이야기">
   <div class="head">
     <h2>COMMA의 이야기를<br>더 자세히 만나 보세요.</h2>
-    <p class="lead">COMMA가 탄생하기까지의 리서치와 브랜드 필름을 볼 수 있어요.</p>
+    <p class="lead">COMMA가 탄생하기까지의 리서치를 볼 수 있어요.</p>
   </div>
-  <div class="story-g">
-    <button type="button" data-film="assets/media/brandfilm.mp4" aria-label="브랜드 필름 재생, 1분 3초">
-      <span class="m" style="display:block"><img src="assets/v6/film-poster.webp" alt="" loading="lazy"><i class="play"></i></span>
-      <span class="cap"><b>브랜드 필름</b><span>바쁜 하루 속 작은 쉼표. 1분 3초, 소리와 함께 보면 더 좋아요.</span></span>
-    </button>
+  <div class="story-g one">
     <a href="research.html" target="_blank" rel="noopener">
       <span class="m rmap" style="display:grid" aria-hidden="true"><span class="rl"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rt"><em>문헌 조사</em><em>경쟁사 분석</em><em>유저 보이스</em><em>설문</em><em>심층 인터뷰</em><em>교차 분석</em></span></span>
       <span class="cap"><b>리서치 ↗</b><span>우리는 일상에서 어떻게 쉬고, 무엇을 통해 회복하고 있을까요? 문헌 조사부터 심층 인터뷰까지, 여섯 단계로 살펴봤어요.</span></span>
@@ -666,11 +651,6 @@ dialog::backdrop{background:rgba(10,10,12,.8)}
     <span><a href="research.html" target="_blank" rel="noopener">Research</a> · © 2026 COMMA</span>
   </div>
 </footer>
-
-<dialog id="player" aria-label="영상">
-  <video playsinline controls preload="none"></video>
-  <button class="x-btn" id="playerX" aria-label="영상 닫기">×</button>
-</dialog>
 
 <script src="assets/shop.js"></script>
 <script>
@@ -739,19 +719,8 @@ function resPick(i){ if(i===ri) return; ri=i;
 rl.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) resPick(+b.dataset.r);});
 resPick(0);
 
-/* 제품 필름: 보일 때만 소리 없이 재생 */
-const pf=$('#pfilm');
-new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!RM&&!holding) pf.play().catch(()=>{}); else pf.pause(); }),{threshold:.35}).observe(pf);
-
-/* 영상 창: 열려 있는 동안 화면 속 영상은 멈춘다 */
+/* 영상 멈춤 상태(영상 창이 빠져 지금은 항상 false) */
 let holding=false;
-function vidHold(on){ holding=on; if(on){ $$('main video').forEach(v=>v.pause()); }
-  else { seen.forEach(v=>vidPlay(v)); if(appIn&&!RM&&ai>=0) avs[ai].play().catch(()=>{}); if(useIn) usePlay(); } }
-const player=$('#player'), pv=$('video',player);
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-film]'); if(!b) return; pv.src=b.dataset.film; player.showModal(); pv.muted=false; pv.currentTime=0; pv.play().catch(()=>{}); vidHold(true); });
-function closePlayer(){ pv.pause(); pv.removeAttribute('src'); pv.load(); if(player.open) player.close(); }
-player.addEventListener('close',()=>vidHold(false));
-$('#playerX').addEventListener('click',closePlayer); player.addEventListener('cancel',()=>{pv.pause();}); pv.addEventListener('ended',closePlayer);
 
 /* Stay · Detach · Carry: 내리는 만큼 장면이 넘어가고, 버튼을 누르면 그 장면 자리로 내려간다 */
 const usex=$('#usex'), useSeg=$('#segUse'), useBs=$$('button',useSeg), useTh=$('.th',useSeg), useV=$$('#usePh video'), useP=$$('#parts li');
