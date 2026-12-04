@@ -110,14 +110,16 @@ h3{font-size:clamp(23px,2.1vw,32px);line-height:1.34;font-weight:700;letter-spac
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 /* 공감: 전시 첫 영상 위로 두 문장이 차례로 */
-.emp{position:relative;height:250vh;background:var(--night);color:#fff}
-.emp-in{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.emp{position:relative;background:var(--night);color:#fff}
+.emp-in{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center}
 .emp-in video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
 .emp-in::after{content:"";position:absolute;inset:0;background:rgba(8,9,10,.34)}
 .emp-tx{position:relative;z-index:1;text-align:center;padding-inline:var(--pad);max-width:1100px}
 .emp-tx .ln{display:block;font-size:clamp(30px,4.6vw,70px);line-height:1.22;font-weight:700;letter-spacing:-.045em;opacity:0;transform:translateY(22px);transition:opacity 1s var(--out),transform 1.1s var(--out)}
 .emp-tx .ln.sm{font-size:clamp(17px,1.4vw,21px);line-height:1.7;font-weight:500;letter-spacing:-.01em;color:rgba(255,255,255,.82);max-width:30em;margin:clamp(26px,3vw,40px) auto 0;text-wrap:balance}
 .emp-tx .ln.on{opacity:1;transform:none}
+.emp-tx .ln:nth-child(2){transition-delay:.45s}
+.emp-tx .ln:nth-child(3){transition-delay:.9s}
 
 /* 브랜드 문장: 읽는 만큼 글자가 진해진다 */
 .stmt{padding-block:var(--gap) 0}
@@ -352,7 +354,6 @@ footer b{color:#fff;font-weight:700}
   .hero h1{font-size:clamp(46px,13.4vw,84px)}
   .hero-ph{height:auto;aspect-ratio:4/3.4;margin-top:28px}
   .hero-ph img{object-position:34% 30%}
-  .emp{height:220vh}
   .emp-tx .ln{font-size:clamp(27px,7.4vw,40px)}
   .stmt-p{font-size:clamp(27px,7.2vw,40px)}
   .vals{gap:28px}
@@ -437,7 +438,7 @@ footer b{color:#fff;font-weight:700}
 <section id="about">
   <div class="emp" id="emp">
     <div class="emp-in">
-      <video src="assets/v6/empathy.mp4" poster="assets/v6/empathy.webp" muted loop playsinline preload="metadata" data-auto aria-hidden="true"></video>
+      <video src="assets/v6/empathy.mp4" poster="assets/v6/empathy.webp" muted loop playsinline preload="auto" data-auto aria-hidden="true"></video>
       <p class="emp-tx"><span class="ln">우리는 하루를 채우는 데 익숙하지만,</span><span class="ln">나를 돌보는 데는 서툴러요.</span><span class="ln sm">해야 할 일은 잘 챙기면서 내 상태는 자꾸 뒤로 미뤄요. 쉬어야 한다는 건 알아도, 무엇이 부족한지, 뭘 해야 쉬어지는지 막막하죠.</span></p>
     </div>
   </div>
@@ -686,22 +687,25 @@ $$('a',sheet).forEach(a=>a.addEventListener('click',()=>sheetOpen(false)));
 
 /* 공감: 고정된 영상 위로 문장이 차례로 */
 const emp=$('#emp'), empL=$$('.ln',emp);
+new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ empL.forEach(l=>l.classList.add('on')); o.disconnect(); } }),{threshold:.4}).observe(emp);
 /* 브랜드 문장: 낱말로 나눠, 읽는 위치만큼 진하게 */
 const stmt=$('#stmt');
 stmt.innerHTML=stmt.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
 const words=$$('.w',stmt);
 
+let lastN=-1;
 function onScroll(){
-  const y=scrollY, vh=innerHeight;
-  nav.classList.toggle('past',y>heroEl.offsetHeight*.6);
-  const er=emp.getBoundingClientRect(), onDark=er.top<=0&&er.bottom>vh*.1;
-  nav.classList.toggle('dark',onDark); nav.classList.toggle('solid',y>24&&!onDark);
+  /* 읽기 먼저 */
+  const y=scrollY, vh=innerHeight, heroH=heroEl.offsetHeight;
+  const er=emp.getBoundingClientRect(), sr=stmt.getBoundingClientRect();
   let cur=-1; secs.forEach((s,i)=>{ if(s&&s.getBoundingClientRect().top<=vh*.35) cur=i; });
+  /* 그다음 쓰기 */
+  const nh=nav.offsetHeight, onDark=er.top<=nh&&er.bottom>nh;
+  nav.classList.toggle('past',y>heroH*.6);
+  nav.classList.toggle('dark',onDark); nav.classList.toggle('solid',y>24&&!onDark);
   tabs.forEach((a,i)=>a.classList.toggle('on',i===cur));
-  const ep=clamp(-er.top/(er.height-vh),0,1);
-  [.04,.26,.5].forEach((t,i)=>empL[i].classList.toggle('on',RM||ep>t||er.top<-er.height));
-  const sr=stmt.getBoundingClientRect(), sp=clamp((vh*.82-sr.top)/(sr.height+vh*.22),0,1), n=Math.round(sp*words.length);
-  words.forEach((w,i)=>w.classList.toggle('on',RM||i<n));
+  const sp=clamp((vh*.82-sr.top)/(sr.height+vh*.22),0,1), n=RM?words.length:Math.round(sp*words.length);
+  if(n!==lastN){ lastN=n; words.forEach((w,i)=>w.classList.toggle('on',i<n)); }
 }
 let tick=false;
 addEventListener('scroll',()=>{ if(tick) return; tick=true; requestAnimationFrame(()=>{tick=false;onScroll();useScroll();}); },{passive:true});

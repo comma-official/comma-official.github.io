@@ -16,9 +16,9 @@ window.SHOP=(function(){
       {id:'lime',n:'라임',hex:'#AEE556',tint:'#F3FBE1',img:'assets/img/dot-lime.webp'}
     ],
     mounts:[
-      {id:'watch',n:'워치 스트랩',s:'손목에',img:'assets/v3/mount-watch-clay.webp'},
-      {id:'keyring',n:'키링',s:'가방에',img:'assets/v3/mount-keyring-clay.webp'},
-      {id:'clip',n:'클립',s:'옷이나 가방에',img:'assets/v3/mount-clip-clay.webp'}
+      {id:'watch',n:'워치 스트랩',s:'손목에',img:'assets/v6/mount-watch.webp'},
+      {id:'keyring',n:'키링',s:'가방에',img:'assets/v6/mount-keyring.webp'},
+      {id:'clip',n:'클립',s:'옷이나 가방에',img:'assets/v6/mount-clip.webp'}
     ]
   };
   S.isEarly=()=>Date.now()<new Date(S.earlyEnd).getTime();

@@ -276,7 +276,7 @@ p{text-wrap:pretty}
 .mx-wrap{overflow-x:auto;scrollbar-width:thin;margin-inline:calc(var(--x)*-1);padding-inline:var(--x)}
 .mx{display:grid;column-gap:4px;row-gap:6px;align-items:center;min-width:760px}
 .mx .ph{font-size:13.5px;font-weight:700;color:var(--ink-2);text-align:center;border-bottom:1px solid var(--ink);padding-bottom:7px;line-height:1.3}
-.mx .ch{height:42px;font-family:var(--en);font-size:14px;color:var(--ink-3);text-align:center;border-radius:10px;transition:background .3s,color .3s}
+.mx .ch{height:42px;padding:0;font-family:var(--en);font-size:14px;color:var(--ink-3);text-align:center;border-radius:10px;transition:background .3s,color .3s}
 .mx .ch.cur{background:var(--ink);color:#fff}
 .mx .ch.k{font-family:var(--ko);font-weight:700;font-size:14.5px;color:var(--ink-2)}
 .mx .ch.k.cur{color:#fff}
@@ -301,7 +301,6 @@ p{text-wrap:pretty}
 .insl{margin-top:36px;border-top:1px solid var(--ink)}
 .insl li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.55;font-weight:600;letter-spacing:-.02em;color:var(--ink-2)}
 .insl li b{font-family:var(--en);font-weight:500;color:var(--ink-3);font-size:15px;padding-top:3px}
-.insl li.key{color:var(--ink);font-weight:700}
 .apps22{display:flex;flex-wrap:wrap;gap:10px}
 .apps22 span{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:15.5px;font-weight:600}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,3vw,48px)}
@@ -893,7 +892,7 @@ CH.competitor={html:()=>head(chap('competitor'),'마인드케어 앱은 대부�
     });
     box.innerHTML=h+'</div>';
     swap(out,mode?'앱들은 대부분 원인 이해와 지속적 관리를 도와요. 상태 인식에 직접 개입하는 건 파노라 하나이고, 네 단계를 모두 다루는 건 상담사 연결에 기대는 트로스트와 마음:단단뿐이에요.<small>단계나 앱 이름을 눌러 보세요.</small>':'가장 지친 12단계에는 분석한 앱이 모두 개입하지만, 1~2단계에 직접 개입하는 앱은 리빌리프 하나예요.<small>단계 번호나 앱 이름을 눌러 보세요.</small>');
-    swap(ins,INS[mode].map((t,i)=>`<li class="${i===2?'key':''}"><b>0${i+1}</b><span>${t}</span></li>`).join(''));
+    swap(ins,INS[mode].map((t,i)=>`<li><b>0${i+1}</b><span>${t}</span></li>`).join(''));
     swap($('#mxc',b),mode?`<p class="crit-h">회복 단계 네 가지는 이렇게 나눴어요</p><dl>${[['상태 인식','서비스가 먼저 사용자의 상태를 살피나요?'],['원인 이해','내 데이터를 분석해 알려 주나요?'],['해결 시도','내 상황에 맞춘 해결책을 건네나요?'],['지속적 관리','한 번으로 끝나지 않고 회복을 이어 가게 하나요?']].map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl><p class="crit-n">시간 순서가 아니라 앱이 해 주는 일을 나눈 기준이에요. 문헌 조사의 ‘번아웃 이후 네 단계’(Pijpker 외)와는 달라요.</p>`:'');
   }
   box.addEventListener('click',e=>{
